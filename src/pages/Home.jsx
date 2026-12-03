@@ -3,6 +3,7 @@ import HeroSection from '../components/HeroSection';
 import AboutSection from '../components/AboutSection';
 import AccomodationSection from '../components/AccomodationSection';
 import DayTourSection from '../components/DayTourSection';
+import GallerySection from '../components/GallerySection';
 import '../styles/homepage.css';
 
 function Home() {
@@ -15,6 +16,7 @@ function Home() {
       <AboutSection />
       <AccomodationSection />
       <DayTourSection />
+      <GallerySection />
     </main>
   );
 }
