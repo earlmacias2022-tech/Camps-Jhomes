@@ -42,7 +42,7 @@ function FAQSection() {
       <div className="faq-container">
         <div className="faq-heading">
           <p className="faq-eyebrow">GOOD TO KNOW</p>
-          <h2>Frequently asked<br /><span>questions.</span></h2>
+          <h2>Frequently Asked Questions</h2>
           <p>Here are a few helpful details to make planning your visit easier.</p>
           <a href="#contact" className="faq-contact-link">
             Still have a question? Contact us <span aria-hidden="true">↗</span>
@@ -64,9 +64,8 @@ function FAQSection() {
                     aria-controls={answerId}
                     onClick={() => toggleQuestion(index)}
                   >
-                    <span className="faq-number">{String(index + 1).padStart(2, '0')}</span>
                     <span className="faq-question-text">{item.question}</span>
-                    <span className="faq-toggle" aria-hidden="true">{isOpen ? '−' : '+'}</span>
+                    <span className={`faq-arrow ${isOpen ? "is-open" : ""}`} aria-hidden="true">↓</span>
                   </button>
                 </h3>
                 <div className="faq-answer" id={answerId} hidden={!isOpen}>
