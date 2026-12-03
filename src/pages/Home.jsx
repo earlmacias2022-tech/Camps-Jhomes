@@ -4,6 +4,7 @@ import AboutSection from '../components/AboutSection';
 import AccomodationSection from '../components/AccomodationSection';
 import DayTourSection from '../components/DayTourSection';
 import GallerySection from '../components/GallerySection';
+import FAQSection from '../components/FAQSection';
 import ContactSection from '../components/ContactSection';
 import Footer from '../components/Footer';
 import '../styles/homepage.css';
@@ -19,6 +20,7 @@ function Home() {
       <AccomodationSection />
       <DayTourSection />
       <GallerySection />
+      <FAQSection />
       <ContactSection />
       <Footer />
     </main>
