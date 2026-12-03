@@ -68,6 +68,16 @@ function ContactSection() {
                 </select>
               </label>
               <label>
+                How was your experience? (optional)
+                <select name="rating" defaultValue="">
+                  <option value="" disabled>Select a rating</option>
+                  <option value="excellent">Excellent</option>
+                  <option value="good">Good</option>
+                  <option value="okay">Okay</option>
+                  <option value="needs-improvement">Needs improvement</option>
+                </select>
+              </label>
+              <label>
                 Your message
                 <textarea name="message" rows="5" placeholder="Write your message here..." required />
               </label>
