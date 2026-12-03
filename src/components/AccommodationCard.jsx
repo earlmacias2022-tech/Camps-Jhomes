@@ -1,22 +1,44 @@
-import { Link } from 'react-router-dom';
-import '../styles/homepage.css'
+function AccommodationCard({ accommodation }) {
+  const {
+    name,
+    description,
+    price,
+    priceUnit,
+    capacity,
+    extraCharge,
+    image,
+  } = accommodation;
 
-function AccommodationCard(props) {
   return (
-    <div className="accommodation-card">
+    <article className="accommodation-card">
       <div className="accommodation-image">
-        {props.image && <img src={`/accommodations/${props.image}`} alt={props.name} />}
+        {image ? (
+          <img src={image} alt={name} loading="lazy" />
+        ) : (
+          <div className="accommodation-image-placeholder">
+            <span>Camp J Homes</span>
+            <small>Photo coming soon</small>
+          </div>
+        )}
       </div>
+
       <div className="accommodation-content">
-        <Link to={`/accommodations/${props.id}`} className="accommodation-link">
-          <h3>{props.name}</h3>
-        </Link>
-        <p className="accommodation-description">{props.description}</p>
+        <h3 className="accommodation-name">{name}</h3>
+        <p className="accommodation-description">{description}</p>
+
+        {(capacity || extraCharge) && (
+          <div className="accommodation-details">
+            {capacity && <span>{capacity}</span>}
+            {extraCharge && <span>{extraCharge}</span>}
+          </div>
+        )}
+
         <div className="accommodation-price">
-          <span>₱{props.price} / night</span>
+          <strong>₱{price.toLocaleString('en-PH')}</strong>
+          <span>{priceUnit}</span>
         </div>
       </div>
-    </div>
+    </article>
   );
 }
 
