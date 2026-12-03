@@ -75,6 +75,7 @@
 
 .accommodation-card {
   min-width: 0;
+  max-width: none;
   overflow: hidden;
   display: flex;
   flex-direction: column;
