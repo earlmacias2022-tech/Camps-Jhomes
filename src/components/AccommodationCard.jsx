@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom';
-import '../styles/App.css'
+import '../styles/homepage.css'
 
 function AccommodationCard(props) {
   return (

@@ -1,21 +1,21 @@
 import { Link } from 'react-router-dom';
 import logo from '../assets/images/logo.png';
-import '../styles/App.css'
+import '../styles/homepage.css'
 
 function Navbar() {
   return (
      <header className="navbar">
       <div className="navbar-container">
-        <Link to="/">
+        <a href="#home">
          <img src={logo} alt="CampJHomes Logo" className="navbar-logo-image" />
-        </Link>
+        </a>
 
         <nav className="navbar-links">
-          <Link to="/">Home</Link>
-          <Link to="/accommodations">Accommodations</Link>
-           <Link to="/about">About</Link>
-          <Link to="/gallery">Gallery</Link>
-          <Link to="/contact">Contact</Link>
+          <a href="#home">Home</a>
+          <a href="#accommodations">Accommodations</a>
+          <a href="#about">About</a>
+          <a href="#gallery">Gallery</a>
+          <a href="#contact">Contact</a>
         </nav>
 
         <Link to="/accommodations" className="navbar-button">

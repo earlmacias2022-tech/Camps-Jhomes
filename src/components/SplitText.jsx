@@ -5,7 +5,7 @@ import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SplitText as GSAPSplitText } from 'gsap/SplitText';
 import { useGSAP } from '@gsap/react';
-import '../styles/App.css'
+import '../styles/homepage.css'
 
 gsap.registerPlugin(ScrollTrigger, GSAPSplitText, useGSAP);
 

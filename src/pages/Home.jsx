@@ -1,6 +1,7 @@
 import Navbar from '../components/Navbar';
 import HeroSection from '../components/HeroSection';
-import '../styles/App.css'
+import '../styles/homepage.css'
+import AccomodationSection from '../components/AccomodationSection';
 
 function Home() {
   return (
@@ -8,8 +9,8 @@ function Home() {
       <div className="hero">
       <Navbar />
       <HeroSection />
-      </div>  
-      <Accommodations />
+      </div> 
+      <AccomodationSection /> 
     </main>
   );
 }
