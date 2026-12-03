@@ -1,0 +1,231 @@
+/* ==============================
+   ACCOMMODATION SECTION
+================================= */
+
+.accommodation-section {
+  padding: clamp(72px, 9vw, 120px) clamp(22px, 7vw, 100px);
+  background: #f7f5ef;
+  color: #173d32;
+}
+
+.accommodation-section-heading {
+  max-width: 720px;
+  margin: 0 auto clamp(54px, 7vw, 82px);
+  text-align: center;
+}
+
+.accommodation-eyebrow {
+  display: inline-block;
+  margin-bottom: 14px;
+  color: #9b8053;
+  font-size: 11px;
+  font-weight: 700;
+  letter-spacing: 3px;
+}
+
+.accommodation-section-heading h2 {
+  margin: 0 0 16px;
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: clamp(42px, 6vw, 68px);
+  font-weight: 400;
+  line-height: 1;
+}
+
+.accommodation-section-heading > p {
+  max-width: 580px;
+  margin: 0 auto;
+  color: #68736b;
+  font-size: 15px;
+  line-height: 1.8;
+}
+
+.accommodation-groups {
+  width: 100%;
+  max-width: 1320px;
+  margin: 0 auto;
+}
+
+.accommodation-group + .accommodation-group {
+  margin-top: clamp(48px, 6vw, 72px);
+}
+
+.accommodation-group-heading {
+  margin-bottom: 22px;
+}
+
+.accommodation-group-heading h3 {
+  margin: 0 0 7px;
+  color: #173d32;
+  font-size: clamp(21px, 2.5vw, 26px);
+  font-weight: 700;
+}
+
+.accommodation-group-heading p {
+  margin: 0;
+  color: #788078;
+  font-size: 14px;
+  line-height: 1.6;
+}
+
+.accommodation-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+  gap: 22px;
+}
+
+.accommodation-card {
+  min-width: 0;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  border: 1px solid rgba(23, 61, 50, 0.08);
+  border-radius: 8px;
+  background: #fff;
+  box-shadow: 0 8px 26px rgba(23, 61, 50, 0.06);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+
+.accommodation-card:hover {
+  transform: translateY(-5px);
+  box-shadow: 0 14px 32px rgba(23, 61, 50, 0.11);
+}
+
+.accommodation-image {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  overflow: hidden;
+  background: #e4e8df;
+}
+
+.accommodation-image img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 350ms ease;
+}
+
+.accommodation-card:hover .accommodation-image img {
+  transform: scale(1.04);
+}
+
+.accommodation-image-placeholder {
+  width: 100%;
+  height: 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  background:
+    radial-gradient(ellipse at 50% 110%, rgba(183, 154, 104, 0.25), transparent 55%),
+    linear-gradient(145deg, #e5e9df, #d7e0d4);
+  color: #315342;
+}
+
+.accommodation-image-placeholder span {
+  font-family: 'Bebas Neue', sans-serif;
+  font-size: 30px;
+  letter-spacing: 1px;
+}
+
+.accommodation-image-placeholder small {
+  color: #6d7b70;
+  font-size: 11px;
+  letter-spacing: 1px;
+  text-transform: uppercase;
+}
+
+.accommodation-content {
+  display: flex;
+  flex: 1;
+  flex-direction: column;
+  padding: 22px;
+}
+
+.accommodation-name {
+  margin: 0;
+  color: #173d32;
+  font-size: 19px;
+  font-weight: 700;
+}
+
+.accommodation-description {
+  flex: 1;
+  margin: 10px 0 18px;
+  color: #68736b;
+  font-size: 14px;
+  line-height: 1.7;
+}
+
+.accommodation-details {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+
+.accommodation-details span {
+  padding: 6px 9px;
+  border-radius: 3px;
+  background: #f1f3ed;
+  color: #536657;
+  font-size: 11px;
+  line-height: 1.4;
+}
+
+.accommodation-price {
+  display: flex;
+  align-items: baseline;
+  gap: 7px;
+  padding-top: 15px;
+  border-top: 1px solid #edf0e9;
+  color: #173d32;
+}
+
+.accommodation-price strong {
+  color: #9b8053;
+  font-size: 22px;
+}
+
+.accommodation-price span {
+  color: #7b847c;
+  font-size: 12px;
+}
+
+@media (max-width: 600px) {
+  .accommodation-section {
+    padding: 68px 20px;
+  }
+
+  .accommodation-section-heading {
+    margin-bottom: 46px;
+  }
+
+  .accommodation-grid {
+    grid-template-columns: 1fr;
+    gap: 18px;
+  }
+
+  .accommodation-image {
+    aspect-ratio: 16 / 9;
+  }
+
+  .accommodation-content {
+    padding: 19px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .accommodation-card,
+  .accommodation-image img {
+    transition: none;
+  }
+
+  .accommodation-card:hover,
+  .accommodation-card:hover .accommodation-image img {
+    transform: none;
+  }
+}
