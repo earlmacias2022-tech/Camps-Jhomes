@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import logo from '../assets/images/logo.png';
+import '../styles/App.css'
 
 function Navbar() {
   return (

@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import SplitText from './SplitText';
+import '../styles/App.css'
 
 function HeroSection() {
   return (
