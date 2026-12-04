@@ -21,16 +21,40 @@ function ContactSection() {
           </h2>
           <p className="contact-description">
             Have a question about availability, group rates, or day tours? Send
-            a message below or reach out on Facebook Messenger.
+            a message below or reach out through our social pages.
           </p>
 
           <div className="contact-location">
             <span className="contact-detail-label">Visit us</span>
             <p>Malaybalay City, Bukidnon, Philippines</p>
           </div>
-          <div className="contact-detail">
-            <span className="contact-detail-label">Booking inquiries</span>
-            <p>Handled directly through Camp J Homes on Facebook Messenger.</p>
+
+          <div className="contact-map">
+            <iframe
+              title="Camp J Homes location on Google Maps"
+              src="https://www.google.com/maps?q=8.15831,125.17925&z=16&output=embed"
+              loading="lazy"
+              referrerPolicy="no-referrer-when-downgrade"
+              allowFullScreen
+            />
+            <a
+              className="contact-map-link"
+              href="https://www.google.com/maps/place//@8.1576356,125.1780484,868m/data=!3m1!1e3!4m6!1m5!3m4!2zOMKwMDknMjkuOSJOIDEyNcKwMTAnNDUuMyJF!8m2!3d8.15831!4d125.17925?entry=ttu&g_ep=EgoyMDI2MTIwMS4wIKXMDSoASAFQAw%3D%3D"
+              target="_blank"
+              rel="noreferrer"
+            >
+              Open in Google Maps <ArrowRightIcon size={15} />
+            </a>
+          </div>
+
+          <div className="contact-socials">
+            <a href="https://www.facebook.com/profile.php?id=61573145832016" target="_blank" rel="noreferrer">
+              Facebook
+            </a>
+            <a href="https://www.instagram.com/campjhomes" target="_blank" rel="noreferrer">
+              Instagram
+            </a>
+            <a href="tel:+639338228939">0933 822 8939</a>
           </div>
         </div>
 
