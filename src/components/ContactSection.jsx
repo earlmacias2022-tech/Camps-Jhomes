@@ -24,8 +24,8 @@ function ContactSection() {
             a message below or reach out on Facebook Messenger.
           </p>
 
-          <div className="contact-detail">
-            <span className="contact-detail-label">Location</span>
+          <div className="contact-location">
+            <span className="contact-detail-label">Visit us</span>
             <p>Malaybalay City, Bukidnon, Philippines</p>
           </div>
           <div className="contact-detail">
