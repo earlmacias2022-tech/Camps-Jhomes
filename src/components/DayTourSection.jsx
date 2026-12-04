@@ -14,6 +14,15 @@ function DayTourSection() {
             walk the pine grounds, and take a quiet break for a few hours.
           </p>
 
+          <div className="day-tour-photo">
+            <img
+              src="/herobg.jpg"
+              alt="Outdoor scenery at Camp J Homes"
+              loading="lazy"
+            />
+            <span>Enjoy the peace of Malaybalay</span>
+          </div>
+
           <div className="day-tour-facts">
             <div className="day-tour-fact">
               <MapPinIcon size={16} className="day-tour-fact-icon" />
