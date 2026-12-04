@@ -1,28 +1,71 @@
-import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import logo from '../assets/images/logo.png';
+import { CloseIcon, MenuIcon } from './Icons';
 import '../styles/homepage.css';
 
+const navLinks = [
+  { href: '#home', label: 'Home' },
+  { href: '#about', label: 'About' },
+  { href: '#accommodations', label: 'Accommodations' },
+  { href: '#day-tour', label: 'Day tour' },
+  { href: '#gallery', label: 'Gallery' },
+  { href: '#faq', label: 'FAQ' },
+  { href: '#contact', label: 'Contact' },
+];
+
 function Navbar() {
+  const [menuOpen, setMenuOpen] = useState(false);
+
   return (
     <header className="navbar">
       <div className="navbar-container">
-        <a href="#home">
-          <img src={logo} alt="CampJHomes Logo" className="navbar-logo-image" />
+        <a href="#home" className="navbar-brand" aria-label="Camp J Homes home">
+          <img src={logo} alt="Camp J Homes" className="navbar-logo-image" />
         </a>
 
-        <nav className="navbar-links">
-          <a href="#home">Home</a>
-          <a href="#about">About</a>
-          <a href="#accommodations">Accommodations</a>
-          <a href="#day-tour">Day Tour</a>
-          <a href="#gallery">Gallery</a>
-          <a href="#contact">Contact</a>
+        <nav className="navbar-links" aria-label="Primary navigation">
+          {navLinks.map((link) => (
+            <a key={link.href} href={link.href}>
+              {link.label}
+            </a>
+          ))}
         </nav>
 
-        <Link to="/accommodations" className="navbar-button">
-          Book Now
-        </Link>
+        <div className="navbar-actions">
+          <a href="#contact" className="navbar-button">
+            Book now
+          </a>
+
+          <button
+            type="button"
+            className="navbar-toggle"
+            aria-label={menuOpen ? 'Close navigation menu' : 'Open navigation menu'}
+            aria-expanded={menuOpen}
+            aria-controls="mobile-navigation"
+            onClick={() => setMenuOpen((open) => !open)}
+          >
+            {menuOpen ? <CloseIcon size={18} /> : <MenuIcon size={18} />}
+          </button>
+        </div>
       </div>
+
+      {menuOpen && (
+        <nav
+          id="mobile-navigation"
+          className="navbar-mobile-drawer"
+          aria-label="Mobile navigation"
+        >
+          {navLinks.map((link) => (
+            <a
+              key={link.href}
+              href={link.href}
+              onClick={() => setMenuOpen(false)}
+            >
+              {link.label}
+            </a>
+          ))}
+        </nav>
+      )}
     </header>
   );
 }

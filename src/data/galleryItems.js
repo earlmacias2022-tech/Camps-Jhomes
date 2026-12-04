@@ -1,33 +1,28 @@
-// These labels describe the photos we plan to add when actual images are available.
+// Labels describing the property photos planned for each gallery slot.
 export const galleryItems = [
   {
     id: 'camping-grounds',
-    title: 'Camping Grounds',
-    category: 'THE CAMPSITE',
-    layout: 'gallery-item-large',
+    title: 'Camping grounds',
+    category: 'The campsite',
   },
   {
     id: 'cozy-stays',
-    title: 'Cozy Stays',
-    category: 'ACCOMMODATION',
-    layout: 'gallery-item-tall',
+    title: 'Cabin & house stays',
+    category: 'Accommodation',
   },
   {
     id: 'nature-views',
-    title: 'Nature Views',
-    category: 'THE SURROUNDINGS',
-    layout: '',
+    title: 'Pine surroundings',
+    category: 'Landscape',
   },
   {
     id: 'shared-moments',
-    title: 'Shared Moments',
-    category: 'EXPERIENCES',
-    layout: '',
+    title: 'Family gathering area',
+    category: 'Experiences',
   },
   {
     id: 'outdoor-escape',
-    title: 'Outdoor Escape',
-    category: 'CAMP LIFE',
-    layout: 'gallery-item-wide',
+    title: 'Morning trails',
+    category: 'Camp life',
   },
 ];

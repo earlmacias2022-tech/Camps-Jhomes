@@ -1,6 +1,149 @@
+/* GLOBAL DESIGN TOKENS & BASE STYLES — Minimalism & Swiss Style */
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
 
-/* GLOBAL STYLES */
-@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap');
+:root {
+  color-scheme: light dark;
+
+  /* Monochromatic Neutrals + Single Brand Pine Accent (Light) */
+  --bg-page: #ffffff;
+  --bg-surface: #f7f7f5;
+  --bg-raised: #efefec;
+  --bg-slot: #e6e6e2;
+  --bg-input: #ffffff;
+
+  /* Inverse / High-Contrast Structural Surfaces */
+  --bg-inverse: #0f1110;
+  --bg-inverse-raised: #181b1a;
+  --bg-overlay: rgba(15, 17, 16, 0.94);
+  --bg-overlay-subtle: rgba(15, 17, 16, 0.62);
+  --bg-overlay-hover: rgba(15, 17, 16, 0.86);
+
+  /* Text Roles (WCAG AA >= 4.5:1) */
+  --text-primary: #0f1110;
+  --text-secondary: #3f4441;
+  --text-muted: #575d59;
+
+  /* Text Roles on Inverse / Dark Surfaces */
+  --text-inverse: #ffffff;
+  --text-inverse-secondary: rgba(255, 255, 255, 0.84);
+  --text-inverse-muted: rgba(255, 255, 255, 0.68);
+  --text-on-dark: var(--text-inverse);
+  --text-on-dark-secondary: var(--text-inverse-secondary);
+  --text-on-dark-muted: var(--text-inverse-muted);
+
+  /* Single Primary Accent (Pine Brand Identity) */
+  --accent: #173d32;
+  --accent-hover: #1f5143;
+  --on-accent: #ffffff;
+  --accent-ink: #173d32;
+  --accent-on-dark: #d4e2dc;
+
+  /* Legacy surface aliases mapped to Swiss palette */
+  --pine-deep: var(--bg-inverse);
+  --pine: var(--accent);
+  --pine-hover: var(--accent-hover);
+
+  /* Hairlines & Structural Rules */
+  --hairline: #e2e2de;
+  --hairline-strong: #171a18;
+  --hairline-dark: rgba(255, 255, 255, 0.16);
+  --border-inverse: rgba(255, 255, 255, 0.24);
+  --border-inverse-strong: rgba(255, 255, 255, 0.64);
+  --hero-scrim: linear-gradient(
+    90deg,
+    rgba(10, 12, 11, 0.9) 0%,
+    rgba(10, 12, 11, 0.68) 48%,
+    rgba(10, 12, 11, 0.28) 100%
+  );
+
+  /* Spacing Scale (4px / 8px grid) */
+  --space-1: 4px;
+  --space-2: 8px;
+  --space-3: 12px;
+  --space-4: 16px;
+  --space-5: 20px;
+  --space-6: 24px;
+  --space-8: 32px;
+  --space-10: 40px;
+  --space-12: 48px;
+  --space-14: 56px;
+  --space-16: 64px;
+  --space-20: 80px;
+  --space-24: 96px;
+  --container-max: 1280px;
+  --section-y: var(--space-24);
+  --section-x: var(--space-8);
+
+  /* Radii (Sharp Swiss Geometry) */
+  --radius-tag: 0px;
+  --radius-control: 0px;
+  --radius-card: 0px;
+  --radius-panel: 0px;
+
+  /* Shadows (Flat Grid — Borders Instead of Shadows) */
+  --shadow-sm: none;
+  --shadow-md: none;
+
+  /* Interaction & Focus */
+  --focus-ring: var(--accent-ink);
+  --focus-ring-inverse: #ffffff;
+  --focus-width: 2px;
+  --focus-offset: 2px;
+  --press-scale: 0.99;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --duration-fast: 150ms;
+  --duration-ui: 200ms;
+  --duration-enter: 280ms;
+
+  /* Typography */
+  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+  --text-xs: 12px;
+  --text-sm: 14px;
+  --text-base: 15px;
+  --text-lg: 17px;
+  --text-xl: 20px;
+  --text-2xl: clamp(30px, 3.6vw, 44px);
+  --text-display: clamp(40px, 5.6vw, 68px);
+  --tracking-tight: -0.03em;
+  --tracking-heading: -0.02em;
+  --tracking-label: 0.04em;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg-page: #0b0c0c;
+    --bg-surface: #121413;
+    --bg-raised: #1b1e1d;
+    --bg-slot: #232725;
+    --bg-input: #121413;
+
+    --bg-inverse: #141716;
+    --bg-inverse-raised: #1c201e;
+    --bg-overlay: rgba(11, 12, 12, 0.96);
+    --bg-overlay-subtle: rgba(11, 12, 12, 0.72);
+    --bg-overlay-hover: rgba(27, 30, 29, 0.92);
+
+    --text-primary: #f5f5f4;
+    --text-secondary: #d4d6d5;
+    --text-muted: #a1a6a3;
+
+    --accent: #68c29f;
+    --accent-hover: #7fd1b1;
+    --on-accent: #0b0c0c;
+    --accent-ink: #68c29f;
+    --accent-on-dark: #68c29f;
+
+    --hairline: #272a28;
+    --hairline-strong: #5c6360;
+    --hairline-dark: rgba(255, 255, 255, 0.16);
+    --border-inverse: rgba(255, 255, 255, 0.28);
+    --border-inverse-strong: rgba(255, 255, 255, 0.7);
+  }
+}
+
 * {
   margin: 0;
   padding: 0;
@@ -12,17 +155,28 @@ html {
 }
 
 body {
-   font-family: 'DM Sans', sans-serif;
-  background-color: #F5F0E6;
-  color: #292D28;
+  font-family: var(--font-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  font-size: var(--text-base);
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
+  color: inherit;
   text-decoration: none;
 }
 
-h1, h2, h3 {
-  font-family: 'Bebas Neue', sans-serif;
+h1,
+h2 {
+  font-family: var(--font-display);
+  font-weight: 600;
+}
+
+h3,
+h4 {
+  font-family: var(--font-sans);
 }
 
 button,
@@ -32,6 +186,35 @@ textarea {
   font: inherit;
 }
 
+:focus-visible {
+  outline: var(--focus-width) solid var(--focus-ring);
+  outline-offset: var(--focus-offset);
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
 #root {
   min-height: 100vh;
+}
+
+@media (max-width: 960px) {
+  :root {
+    --section-y: var(--space-20);
+    --section-x: var(--space-6);
+  }
+}
+
+@media (max-width: 600px) {
+  :root {
+    --section-y: var(--space-16);
+    --section-x: var(--space-5);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
 }

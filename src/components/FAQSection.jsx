@@ -1,31 +1,38 @@
 import { useState } from 'react';
+import { ArrowRightIcon, ChevronDownIcon } from './Icons';
 import '../styles/faq.css';
 
 // Keep the questions and answers together so they are easy to update later.
 const faqItems = [
   {
     question: 'How can I book a stay at Camp J Homes?',
-    answer: 'For now, booking inquiries are handled through Camp J Homes on Facebook Messenger. Send a message to ask about your preferred date, group size, and available accommodation.',
+    answer:
+      'Booking inquiries are currently handled through Camp J Homes on Facebook Messenger. Send a message with your preferred date, group size, and accommodation choice.',
   },
   {
     question: 'What accommodation options are available?',
-    answer: 'Current options include bringing your own tent, a cabin, a house, and family packages. The cabin is listed for 4–6 guests, while the house is listed for 2–3 guests.',
+    answer:
+      'Options include bringing your own tent, a private house for 2–3 guests, a cabin for 4–6 guests, and family packages for groups of 12 or 20 guests.',
   },
   {
     question: 'How much does it cost to bring my own tent?',
-    answer: 'The listed base rate is ₱300, with an additional ₱50 per person. Please confirm the total with Camp J Homes when making your inquiry.',
+    answer:
+      'The base rate is ₱300, with an additional ₱50 per person. Confirm your headcount when inquiring.',
   },
   {
     question: 'Do you offer day tours?',
-    answer: 'Yes. The listed day-tour rate is ₱100 for a whole-day visit.',
+    answer:
+      'Yes. The whole-day tour rate is ₱100 per guest.',
   },
   {
     question: 'How much is the picture-only visit?',
-    answer: 'The listed picture-only rate is ₱50 for a 30-minute visit.',
+    answer:
+      'The picture-only rate is ₱50 for a 30-minute visit.',
   },
   {
     question: 'Where is Camp J Homes located?',
-    answer: 'Camp J Homes is located in Malaybalay City, Bukidnon, Philippines. Contact the team through Facebook Messenger if you need directions or more details before visiting.',
+    answer:
+      'Camp J Homes is in Malaybalay City, Bukidnon, Philippines. Message the team on Facebook Messenger for directions before your visit.',
   },
 ];
 
@@ -33,19 +40,19 @@ function FAQSection() {
   const [openIndex, setOpenIndex] = useState(0);
 
   function toggleQuestion(index) {
-    // Clicking the currently open question closes it; otherwise open the new one.
-    setOpenIndex((currentIndex) => currentIndex === index ? null : index);
+    setOpenIndex((currentIndex) => (currentIndex === index ? null : index));
   }
 
   return (
     <section className="faq-section" id="faq">
       <div className="faq-container">
         <div className="faq-heading">
-          <p className="faq-eyebrow">GOOD TO KNOW</p>
-          <h2>Frequently Asked Questions</h2>
-          <p>Here are a few helpful details to make planning your visit easier.</p>
+          <p className="faq-eyebrow">Good to know</p>
+          <h2>Frequently asked questions</h2>
+          <p>Helpful details for planning your overnight stay or day visit.</p>
           <a href="#contact" className="faq-contact-link">
-            Still have a question? Contact us <span aria-hidden="true">↗</span>
+            Still have a question? Contact us
+            <ArrowRightIcon size={16} />
           </a>
         </div>
 
@@ -55,7 +62,10 @@ function FAQSection() {
             const answerId = `faq-answer-${index}`;
 
             return (
-              <article className={`faq-item ${isOpen ? 'is-open' : ''}`} key={item.question}>
+              <article
+                className={`faq-item ${isOpen ? 'is-open' : ''}`}
+                key={item.question}
+              >
                 <h3>
                   <button
                     className="faq-question"
@@ -65,7 +75,12 @@ function FAQSection() {
                     onClick={() => toggleQuestion(index)}
                   >
                     <span className="faq-question-text">{item.question}</span>
-                    <span className={`faq-arrow ${isOpen ? "is-open" : ""}`} aria-hidden="true">↓</span>
+                    <span
+                      className={`faq-arrow ${isOpen ? 'is-open' : ''}`}
+                      aria-hidden="true"
+                    >
+                      <ChevronDownIcon size={18} />
+                    </span>
                   </button>
                 </h3>
                 <div className="faq-answer" id={answerId} hidden={!isOpen}>

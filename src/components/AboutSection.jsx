@@ -7,41 +7,37 @@ function AboutSection() {
         <div className="about-visual">
           <img
             src="/herobg.jpg"
-            alt="Scenic view of the Camp J Homes surroundings"
+            alt="A-frame timber cabin nestled among tall pine trees at Camp J Homes"
             loading="lazy"
           />
           <div className="about-visual-note">
-            <span className="about-note-label">YOUR NATURE ESCAPE</span>
-            <p>A little time away can make a meaningful difference.</p>
+            <span className="about-note-label">Camp J Homes</span>
+            <p>A quiet hillside clearing built for unhurried stays</p>
           </div>
         </div>
 
         <div className="about-content">
-          <span className="about-eyebrow">GET TO KNOW US</span>
-          <h2>A place to pause, breathe, and reconnect.</h2>
-          <p className="about-lead">
-            Welcome to Camp J Homes, where you can enjoy the peace and cozy
-            weather of Malaybalay.
-          </p>
+          <span className="about-eyebrow">About the grounds</span>
+          <h2>A quiet place to pause and reconnect</h2>
           <p className="about-description">
-            Whether you are planning a simple camping trip, spending time with
-            family, or taking a break with friends, Camp J Homes offers a
-            relaxing place to enjoy the outdoors at your own pace.
+            Whether you are pitching a tent for the weekend, spending time with
+            family, or stepping out for a day trip with friends, Camp J Homes
+            gives you space to enjoy the outdoors at your own pace.
           </p>
 
           <div className="about-highlights">
             <div className="about-highlight">
-              <span className="about-highlight-mark">01</span>
+              <span className="about-highlight-mark tabular-nums">01</span>
               <div>
                 <h3>Reconnect with nature</h3>
-                <p>Slow down and enjoy a change of scenery.</p>
+                <p>Wake up beneath tall pines and breathe cool highland air.</p>
               </div>
             </div>
             <div className="about-highlight">
-              <span className="about-highlight-mark">02</span>
+              <span className="about-highlight-mark tabular-nums">02</span>
               <div>
                 <h3>Make time for people</h3>
-                <p>Share simple moments with family and friends.</p>
+                <p>Options from solo tents to 20-guest family packages.</p>
               </div>
             </div>
           </div>

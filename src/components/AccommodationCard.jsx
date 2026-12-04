@@ -11,19 +11,23 @@ function AccommodationCard({ accommodation }) {
 
   return (
     <article className="accommodation-card">
-      <div className="accommodation-image">
-        {image ? (
+      {image && (
+        <div className="accommodation-image">
           <img src={image} alt={name} loading="lazy" />
-        ) : (
-          <div className="accommodation-image-placeholder">
-            <span>Camp J Homes</span>
-            <small>Photo coming soon</small>
-          </div>
-        )}
-      </div>
+        </div>
+      )}
 
       <div className="accommodation-content">
-        <h3 className="accommodation-name">{name}</h3>
+        <div className="accommodation-header">
+          <h4 className="accommodation-name">{name}</h4>
+          <div className="accommodation-price">
+            <strong className="tabular-nums">
+              ₱{price.toLocaleString('en-PH')}
+            </strong>
+            <span>{priceUnit}</span>
+          </div>
+        </div>
+
         <p className="accommodation-description">{description}</p>
 
         {(capacity || extraCharge) && (
@@ -32,11 +36,6 @@ function AccommodationCard({ accommodation }) {
             {extraCharge && <span>{extraCharge}</span>}
           </div>
         )}
-
-        <div className="accommodation-price">
-          <strong>₱{price.toLocaleString('en-PH')}</strong>
-          <span>{priceUnit}</span>
-        </div>
       </div>
     </article>
   );
