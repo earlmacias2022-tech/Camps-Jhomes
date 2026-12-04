@@ -46,6 +46,12 @@
   line-height: 1.7;
 }
 
+.contact-location {
+  margin-top: var(--space-5);
+  padding-top: var(--space-4);
+  border-top: 1px solid var(--hairline);
+}
+
 .contact-detail {
   margin-top: var(--space-6);
   padding-top: var(--space-5);
