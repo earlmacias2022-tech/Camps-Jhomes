@@ -16,8 +16,9 @@
 }
 
 .accommodation-section-heading {
-  max-width: 640px;
-  margin-bottom: var(--space-14);
+  max-width: 720px;
+  margin: 0 auto var(--space-14);
+  text-align: center;
 }
 
 .accommodation-eyebrow {
