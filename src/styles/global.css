@@ -1,5 +1,5 @@
 /* GLOBAL DESIGN TOKENS & BASE STYLES — Minimalism & Swiss Style */
-@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Sans:wght@400;500;600;700&display=swap');
 
 :root {
   color-scheme: light;
@@ -99,7 +99,7 @@
 
   /* Typography */
   --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
-  --font-display: 'Instrument Serif', Georgia, serif;
+  --font-display: 'Bebas Neue', sans-serif;
   --text-xs: 12px;
   --text-sm: 14px;
   --text-base: 15px;
@@ -137,14 +137,11 @@ a {
 }
 
 h1,
-h2 {
-  font-family: var(--font-display);
-  font-weight: 600;
-}
-
+h2,
 h3,
 h4 {
-  font-family: var(--font-sans);
+  font-family: var(--font-display);
+  font-weight: 400;
 }
 
 button,
