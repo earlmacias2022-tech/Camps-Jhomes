@@ -1,5 +1,5 @@
 import { dayTourOptions } from '../data/dayTourOptions';
-import { ArrowRightIcon, MapPinIcon, MessageCircleIcon } from './Icons';
+import { ArrowRightIcon } from './Icons';
 import '../styles/day-tour.css';
 
 function DayTourSection() {
@@ -21,23 +21,6 @@ function DayTourSection() {
               loading="lazy"
             />
             <span>Enjoy the peace of Malaybalay</span>
-          </div>
-
-          <div className="day-tour-facts">
-            <div className="day-tour-fact">
-              <MapPinIcon size={16} className="day-tour-fact-icon" />
-              <div>
-                <strong>Location</strong>
-                <span>Malaybalay City, Bukidnon</span>
-              </div>
-            </div>
-            <div className="day-tour-fact">
-              <MessageCircleIcon size={16} className="day-tour-fact-icon" />
-              <div>
-                <strong>Bookings</strong>
-                <span>Message Camp J Homes on Facebook</span>
-              </div>
-            </div>
           </div>
         </div>
 
