@@ -1,59 +1,59 @@
 /* GLOBAL DESIGN TOKENS & BASE STYLES — Minimalism & Swiss Style */
-@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Instrument+Serif&display=swap');
 
 :root {
-  color-scheme: light dark;
+  color-scheme: light;
 
-  /* Monochromatic Neutrals + Single Brand Pine Accent (Light) */
-  --bg-page: #ffffff;
-  --bg-surface: #f7f7f5;
-  --bg-raised: #efefec;
-  --bg-slot: #e6e6e2;
-  --bg-input: #ffffff;
+  /* Camp J Homes — Warm Parchment, Pine & Ochre Palette */
+  --bg-page: #F5F0E6;
+  --bg-surface: #FFFDFA;
+  --bg-raised: #F7F5EF;
+  --bg-slot: #E8E9E1;
+  --bg-input: #FFFDFA;
 
-  /* Inverse / High-Contrast Structural Surfaces */
-  --bg-inverse: #0f1110;
-  --bg-inverse-raised: #181b1a;
-  --bg-overlay: rgba(15, 17, 16, 0.94);
-  --bg-overlay-subtle: rgba(15, 17, 16, 0.62);
-  --bg-overlay-hover: rgba(15, 17, 16, 0.86);
+  /* Deep Forest Surfaces */
+  --bg-inverse: #1E352B;
+  --bg-inverse-raised: #263B31;
+  --bg-overlay: rgba(30, 53, 43, 0.94);
+  --bg-overlay-subtle: rgba(30, 53, 43, 0.62);
+  --bg-overlay-hover: rgba(30, 53, 43, 0.86);
 
-  /* Text Roles (WCAG AA >= 4.5:1) */
-  --text-primary: #0f1110;
-  --text-secondary: #3f4441;
-  --text-muted: #575d59;
+  /* Text Roles */
+  --text-primary: #292D28;
+  --text-secondary: #536657;
+  --text-muted: #68736B;
 
-  /* Text Roles on Inverse / Dark Surfaces */
-  --text-inverse: #ffffff;
-  --text-inverse-secondary: rgba(255, 255, 255, 0.84);
-  --text-inverse-muted: rgba(255, 255, 255, 0.68);
+  /* Text on Dark Surfaces */
+  --text-inverse: #FFFDFA;
+  --text-inverse-secondary: rgba(255, 253, 250, 0.84);
+  --text-inverse-muted: rgba(255, 253, 250, 0.68);
   --text-on-dark: var(--text-inverse);
   --text-on-dark-secondary: var(--text-inverse-secondary);
   --text-on-dark-muted: var(--text-inverse-muted);
 
-  /* Single Primary Accent (Pine Brand Identity) */
-  --accent: #173d32;
-  --accent-hover: #1f5143;
-  --on-accent: #ffffff;
-  --accent-ink: #173d32;
-  --accent-on-dark: #d4e2dc;
+  /* Brand Colors: Pine Green + Warm Ochre */
+  --accent: #173D32;
+  --accent-hover: #315640;
+  --on-accent: #FFFDFA;
+  --accent-ink: #9B8053;
+  --accent-on-dark: #D8C49D;
 
-  /* Legacy surface aliases mapped to Swiss palette */
+  /* Legacy surface aliases */
   --pine-deep: var(--bg-inverse);
   --pine: var(--accent);
   --pine-hover: var(--accent-hover);
 
   /* Hairlines & Structural Rules */
-  --hairline: #e2e2de;
-  --hairline-strong: #171a18;
-  --hairline-dark: rgba(255, 255, 255, 0.16);
-  --border-inverse: rgba(255, 255, 255, 0.24);
-  --border-inverse-strong: rgba(255, 255, 255, 0.64);
+  --hairline: #E4E8DF;
+  --hairline-strong: #A98D5D;
+  --hairline-dark: rgba(255, 253, 250, 0.16);
+  --border-inverse: rgba(255, 253, 250, 0.24);
+  --border-inverse-strong: rgba(255, 253, 250, 0.64);
   --hero-scrim: linear-gradient(
     90deg,
-    rgba(10, 12, 11, 0.9) 0%,
-    rgba(10, 12, 11, 0.68) 48%,
-    rgba(10, 12, 11, 0.28) 100%
+    rgba(17, 34, 26, 0.88) 0%,
+    rgba(17, 34, 26, 0.64) 48%,
+    rgba(17, 34, 26, 0.24) 100%
   );
 
   /* Spacing Scale (4px / 8px grid) */
@@ -98,8 +98,8 @@
   --duration-enter: 280ms;
 
   /* Typography */
-  --font-sans: 'Inter', system-ui, -apple-system, sans-serif;
-  --font-display: 'Inter', system-ui, -apple-system, sans-serif;
+  --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
+  --font-display: 'Instrument Serif', Georgia, serif;
   --text-xs: 12px;
   --text-sm: 14px;
   --text-base: 15px;
@@ -110,38 +110,6 @@
   --tracking-tight: -0.03em;
   --tracking-heading: -0.02em;
   --tracking-label: 0.04em;
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --bg-page: #0b0c0c;
-    --bg-surface: #121413;
-    --bg-raised: #1b1e1d;
-    --bg-slot: #232725;
-    --bg-input: #121413;
-
-    --bg-inverse: #141716;
-    --bg-inverse-raised: #1c201e;
-    --bg-overlay: rgba(11, 12, 12, 0.96);
-    --bg-overlay-subtle: rgba(11, 12, 12, 0.72);
-    --bg-overlay-hover: rgba(27, 30, 29, 0.92);
-
-    --text-primary: #f5f5f4;
-    --text-secondary: #d4d6d5;
-    --text-muted: #a1a6a3;
-
-    --accent: #68c29f;
-    --accent-hover: #7fd1b1;
-    --on-accent: #0b0c0c;
-    --accent-ink: #68c29f;
-    --accent-on-dark: #68c29f;
-
-    --hairline: #272a28;
-    --hairline-strong: #5c6360;
-    --hairline-dark: rgba(255, 255, 255, 0.16);
-    --border-inverse: rgba(255, 255, 255, 0.28);
-    --border-inverse-strong: rgba(255, 255, 255, 0.7);
-  }
 }
 
 * {
