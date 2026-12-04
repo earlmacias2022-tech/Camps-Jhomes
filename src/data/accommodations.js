@@ -1,6 +1,12 @@
+// Add image imports here when you want to use more Camp J Homes photos.
+import campPhoto1 from '../assets/images/903610443_122194638938771527_7852971238890958690_n.jpg';
+import campPhoto2 from '../assets/images/906875391_122195481320771527_3201868907713223376_n.jpg';
+import campPhoto3 from '../assets/images/907801973_122194949720771527_9001520062329838021_n.jpg';
+import campPhoto4 from '../assets/images/910908496_122195632112771527_1831073695606338755_n.jpg';
+import campPhoto5 from '../assets/images/914357100_122195932910771527_7778948333167321123_n.jpg';
+
 // Accommodation details are kept here so the cards can be updated without
 // changing the layout component.
-
 export const accommodationGroups = [
   {
     id: 'tent-camping',
@@ -14,7 +20,7 @@ export const accommodationGroups = [
         price: 300,
         priceUnit: 'base rate',
         extraCharge: '+ ₱50 per person',
-        image: null,
+        image: campPhoto1,
       },
     ],
   },
@@ -30,7 +36,7 @@ export const accommodationGroups = [
         price: 1800,
         priceUnit: 'per night',
         capacity: '4–6 guests',
-        image: null,
+        image: campPhoto2,
       },
       {
         id: 'house',
@@ -39,7 +45,7 @@ export const accommodationGroups = [
         price: 800,
         priceUnit: 'per night',
         capacity: '2–3 guests',
-        image: null,
+        image: campPhoto3,
       },
     ],
   },
@@ -56,7 +62,7 @@ export const accommodationGroups = [
         priceUnit: 'per night',
         capacity: '12 guests',
         extraCharge: '+ ₱200 per additional guest',
-        image: null,
+        image: campPhoto4,
       },
       {
         id: 'family-package-20',
@@ -66,7 +72,7 @@ export const accommodationGroups = [
         priceUnit: 'per night',
         capacity: '20 guests',
         extraCharge: '+ ₱200 per additional guest',
-        image: null,
+        image: campPhoto5,
       },
     ],
   },
