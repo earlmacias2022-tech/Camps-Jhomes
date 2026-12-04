@@ -48,6 +48,30 @@
   line-height: 1.7;
 }
 
+.day-tour-photo {
+  width: 100%;
+  max-width: 480px;
+  margin-top: var(--space-6);
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: var(--bg-slot);
+}
+
+.day-tour-photo img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 16 / 10;
+  object-fit: cover;
+}
+
+.day-tour-photo span {
+  display: block;
+  padding: var(--space-3) var(--space-4);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  line-height: 1.5;
+}
+
 .day-tour-facts {
   margin-top: var(--space-8);
   display: grid;
@@ -229,6 +253,10 @@
 
   .day-tour-intro {
     position: static;
+  }
+
+  .day-tour-photo {
+    max-width: 560px;
   }
 }
 
