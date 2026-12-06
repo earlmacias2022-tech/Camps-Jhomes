@@ -1,6 +1,6 @@
 import express from 'express';
 import cors from 'cors';
-import { prisma } from './db/prisma.js';
+import { pool } from './db/pool.js';
 import authRoutes from './routes/auth.routes.js';
 import { requireAdmin, requireAuth } from './middleware/auth.middleware.js';
 
@@ -19,7 +19,7 @@ app.get('/api/health', (_request, response) => {
 
 app.get('/api/health/db', async (_request, response) => {
   try {
-    await prisma.$queryRaw`SELECT 1`;
+    await pool.query('SELECT 1');
     response.json({ status: 'ok', database: 'connected' });
   } catch (error) {
     console.error('Database health check failed:', error.message);
