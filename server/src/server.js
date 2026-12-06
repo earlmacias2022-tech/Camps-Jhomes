@@ -19,7 +19,6 @@ const shutdown = (signal) => {
     }
 
     try {
-    try {
       await pool.end();
     } catch (poolError) {
       console.error('Error while closing PostgreSQL pool:', poolError.message);
