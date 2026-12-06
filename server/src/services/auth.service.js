@@ -1,7 +1,5 @@
-import { createHash, randomBytes } from 'node:crypto';
-import argon2 from 'argon2';
+import { createHash } from 'node:crypto';
 import { stringifySetCookie } from 'cookie';
-import { prisma } from '../db/prisma.js';
 
 export const SESSION_COOKIE_NAME = 'campjhomes_session';
 export const MIN_PASSWORD_LENGTH = 8;
@@ -61,46 +59,4 @@ export function clearSessionCookie() {
     ...cookieOptions(),
     expires: new Date(0),
   });
-}
-
-export async function createCustomer({ fullName, email, password }) {
-  const passwordHash = await argon2.hash(password, { type: argon2.argon2id });
-
-  return prisma.user.create({
-    data: {
-      fullName,
-      email,
-      passwordHash,
-      role: 'CUSTOMER',
-    },
-    select: {
-      id: true,
-      fullName: true,
-      email: true,
-      role: true,
-    },
-  });
-}
-
-export async function verifyLogin(email, password) {
-  const user = await prisma.user.findUnique({ where: { email } });
-
-  if (!user) {
-    return null;
-  }
-
-  const passwordMatches = await argon2.verify(user.passwordHash, password);
-  return passwordMatches ? user : null;
-}
-
-export async function createUserSession(userId) {
-  const token = randomBytes(32).toString('base64url');
-  const tokenHash = hashSessionToken(token);
-  const expiresAt = new Date(Date.now() + SESSION_TTL_MS);
-
-  await prisma.userSession.create({
-    data: { tokenHash, userId, expiresAt },
-  });
-
-  return { token, expiresAt };
 }
