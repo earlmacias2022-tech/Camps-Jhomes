@@ -1,3 +1,4 @@
+import { randomBytes } from 'node:crypto';
 import { parseCookie } from 'cookie';
 import argon2 from 'argon2';
 import {
@@ -78,7 +79,7 @@ export async function login(request, response) {
       return;
     }
 
-    const token = (await import('node:crypto')).randomBytes(32).toString('base64url');
+    const token = randomBytes(32).toString('base64url');
     const expiresAt = new Date(Date.now() + SESSION_TTL_MS);
     await createSession({
       tokenHash: hashSessionToken(token),
