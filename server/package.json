@@ -5,13 +5,10 @@
   "scripts": {
     "dev": "node --watch src/server.js",
     "start": "node src/server.js",
-    "db:validate": "prisma validate",
-    "db:generate": "prisma generate",
-    "auth:create-admin": "node src/scripts/create-admin.js"
+    "auth:create-admin": "node src/scripts/create-admin.js",
+    "db:check": "node --input-type=module -e \"import { pool } from './src/db/pool.js'; try { await pool.query('SELECT 1'); console.log('PostgreSQL connection OK'); } finally { await pool.end(); }\""
   },
   "dependencies": {
-    "@prisma/adapter-pg": "^7.10.1",
-    "@prisma/client": "^7.10.1",
     "argon2": "^0.45.2",
     "cookie": "^2.0.2",
     "cors": "^2.8.6",
@@ -21,12 +18,5 @@
     "helmet": "^8.3.0",
     "pg": "^8.23.1"
   },
-  "devDependencies": {
-    "prisma": "^7.10.1"
-  },
-  "overrides": {
-    "@prisma/config": {
-      "effect": "3.22.1"
-    }
-  }
+  "devDependencies": {}
 }
