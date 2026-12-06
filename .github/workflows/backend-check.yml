@@ -1,0 +1,53 @@
+name: Backend checks
+
+on:
+  pull_request:
+    paths:
+      - 'server/**'
+      - '.github/workflows/backend-check.yml'
+  push:
+    branches:
+      - main
+      - refactor-prisma-to-pg
+    paths:
+      - 'server/**'
+      - '.github/workflows/backend-check.yml'
+
+jobs:
+  backend:
+    runs-on: ubuntu-latest
+    services:
+      postgres:
+        image: postgres:17
+        env:
+          POSTGRES_USER: postgres
+          POSTGRES_PASSWORD: postgres
+          POSTGRES_DB: campjhomes_test
+        ports:
+          - 5432:5432
+        options: >-
+          --health-cmd "pg_isready -U postgres -d campjhomes_test"
+          --health-interval 10s
+          --health-timeout 5s
+          --health-retries 5
+    defaults:
+      run:
+        working-directory: server
+    env:
+      DATABASE_URL: postgresql://postgres:postgres@localhost:5432/campjhomes_test
+      SESSION_TTL_HOURS: 24
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - name: Install dependencies and refresh lockfile
+        run: npm install --no-audit --no-fund
+      - name: Check JavaScript syntax
+        run: npm run check
+      - name: Apply existing database schema
+        run: PGPASSWORD=postgres psql -h localhost -U postgres -d campjhomes_test -v ON_ERROR_STOP=1 -f prisma/migrations/20261205020350_init/migration.sql
+      - name: Verify PostgreSQL pool connection
+        run: npm run db:check
