@@ -83,6 +83,29 @@ Open the local URL displayed in your terminal.
 | `npm run preview` | Preview the production build |
 | `npm run lint`    | Check code using ESLint      |
 
+## Backend Development (In Progress)
+
+The Express API is maintained separately in `server/`. Install its dependencies
+from the project root with:
+
+```bash
+npm --prefix server install
+```
+
+Run the API with `npm run dev:server`. The starter health endpoint is available
+at `http://localhost:3001/api/health`.
+
+The database schema uses Prisma and PostgreSQL. Copy `server/.env.example` to
+`server/.env` and set `DATABASE_URL` before running either database command:
+
+```bash
+npm --prefix server run db:validate
+npm --prefix server run db:generate
+```
+
+Never commit `server/.env`. The catalog pricing and booking rules are still being
+confirmed, so no database migration or live booking behavior has been added yet.
+
 ## Project Structure
 
 ```text

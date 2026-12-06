@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import logo from '../assets/images/logo.png';
 import { CloseIcon, MenuIcon } from './Icons';
 import '../styles/homepage.css';
@@ -32,6 +33,9 @@ function Navbar() {
         </nav>
 
         <div className="navbar-actions">
+          <Link to="/login" className="navbar-admin-link">
+            Admin login
+          </Link>
           <a href="#contact" className="navbar-button">
             Book now
           </a>
@@ -64,6 +68,13 @@ function Navbar() {
               {link.label}
             </a>
           ))}
+          <Link
+            to="/login"
+            className="navbar-admin-mobile-link"
+            onClick={() => setMenuOpen(false)}
+          >
+            Admin login
+          </Link>
         </nav>
       )}
     </header>
