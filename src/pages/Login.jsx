@@ -1,5 +1,5 @@
 import { useEffect, useState } from 'react';
-import { Link } from 'react-router-dom';
+import { Link, useNavigate } from 'react-router-dom';
 import logo from '../assets/images/logo.png';
 import {
   ArrowLeftIcon,
@@ -8,82 +8,47 @@ import {
   EyeOffIcon,
   MapPinIcon,
 } from '../components/Icons';
+import { loginAdmin } from '../services/auth';
 import '../styles/login.css';
 
-const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 const DEFAULT_TITLE =
   'Camp J Homes — Cabins, Camping & Day Tours in Malaybalay';
 
-function validateFields({ email, password }) {
-  const nextErrors = {};
-  const trimmedEmail = email.trim();
-
-  if (!trimmedEmail) {
-    nextErrors.email = 'Enter your email address.';
-  } else if (!EMAIL_PATTERN.test(trimmedEmail)) {
-    nextErrors.email = 'Enter a valid email address.';
-  }
-
-  if (!password) {
-    nextErrors.password = 'Enter your password.';
-  } else if (password.length < 6) {
-    nextErrors.password = 'Password must be at least 6 characters.';
-  }
-
-  return nextErrors;
-}
-
 function Login() {
+  const navigate = useNavigate();
   const [email, setEmail] = useState('');
   const [password, setPassword] = useState('');
-  const [rememberMe, setRememberMe] = useState(false);
   const [showPassword, setShowPassword] = useState(false);
-  const [errors, setErrors] = useState({});
+  const [errorMessage, setErrorMessage] = useState('');
   const [showRecoveryNote, setShowRecoveryNote] = useState(false);
-  const [submittedEmail, setSubmittedEmail] = useState('');
+  const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    document.title = 'Sign in — Camp J Homes';
+    document.title = 'Administrator sign in — Camp J Homes';
     return () => {
       document.title = DEFAULT_TITLE;
     };
   }, []);
 
-  function handleEmailChange(event) {
-    const value = event.target.value;
-    setEmail(value);
-    if (errors.email) {
-      setErrors((prev) => ({ ...prev, email: undefined }));
-    }
-  }
-
-  function handlePasswordChange(event) {
-    const value = event.target.value;
-    setPassword(value);
-    if (errors.password) {
-      setErrors((prev) => ({ ...prev, password: undefined }));
-    }
-  }
-
-  function handleSubmit(event) {
+  async function handleSubmit(event) {
     event.preventDefault();
-    const validationErrors = validateFields({ email, password });
+    setErrorMessage('');
 
-    if (Object.keys(validationErrors).length > 0) {
-      setErrors(validationErrors);
+    if (!email.trim() || !password) {
+      setErrorMessage('Enter your email address and password.');
       return;
     }
 
-    // Frontend preview until authentication backend is connected.
-    setErrors({});
-    setShowRecoveryNote(false);
-    setSubmittedEmail(email.trim());
-  }
+    setIsSubmitting(true);
 
-  function handleResetPreview() {
-    setSubmittedEmail('');
-    setPassword('');
-    setShowPassword(false);
+    try {
+      await loginAdmin({ email: email.trim(), password });
+      navigate('/admin', { replace: true });
+    } catch (error) {
+      setErrorMessage(error.message || 'Unable to sign in. Please try again.');
+    } finally {
+      setIsSubmitting(false);
+    }
   }
 
   return (
@@ -104,22 +69,20 @@ function Login() {
             <MapPinIcon size={15} />
             Malaybalay City, Bukidnon
           </p>
-          <h2>Manage your stays and day visits</h2>
+          <h2>Camp J Homes administration</h2>
           <p>
-            Sign in to view reservation details, check cabin and tent pitches,
-            or follow up on your group booking.
+            Sign in with your administrator account to manage the Camp J Homes
+            booking system.
           </p>
 
           <dl className="login-facts">
             <div>
-              <dt className="login-fact-label">Overnight stays</dt>
-              <dd className="login-fact-value tabular-nums">
-                From ₱300 – ₱4,500
-              </dd>
+              <dt className="login-fact-label">Administrator access</dt>
+              <dd className="login-fact-value">Authorized accounts only</dd>
             </div>
             <div>
-              <dt className="login-fact-label">Day visits</dt>
-              <dd className="login-fact-value tabular-nums">₱50 – ₱100</dd>
+              <dt className="login-fact-label">Session security</dt>
+              <dd className="login-fact-value">Protected server session</dd>
             </div>
           </dl>
         </div>
@@ -138,161 +101,107 @@ function Login() {
 
         <div className="login-form-wrap">
           <div className="login-heading">
-            <span className="login-eyebrow">Account access</span>
-            <h1 id="login-heading">Sign in to Camp J Homes</h1>
+            <span className="login-eyebrow">Administrator access</span>
+            <h1 id="login-heading">Sign in to the admin panel</h1>
             <p>
-              Enter your email address and password to continue to your booking
-              account.
+              Enter the email address and password assigned to your
+              administrator account.
             </p>
           </div>
 
-          {submittedEmail ? (
-            <div className="login-notice" role="status">
-              <strong>Sign-in preview received</strong>
-              <p>
-                Authentication is currently a frontend preview for{' '}
-                <span>{submittedEmail}</span> and is not connected to live
-                account verification yet. To confirm or follow up on a stay,
-                please reach out through the inquiry section or Facebook
-                Messenger.
-              </p>
-              <div className="login-notice-actions">
+          <form className="login-form" onSubmit={handleSubmit} noValidate>
+            <div className="login-field">
+              <label htmlFor="login-email">Email address</label>
+              <input
+                id="login-email"
+                type="email"
+                name="email"
+                autoComplete="username"
+                placeholder="admin@example.com"
+                value={email}
+                onChange={(event) => setEmail(event.target.value)}
+                required
+              />
+            </div>
+
+            <div className="login-field">
+              <div className="login-label-row">
+                <label htmlFor="login-password">Password</label>
                 <button
                   type="button"
-                  className="login-secondary-button"
-                  onClick={handleResetPreview}
+                  className="login-inline-action"
+                  onClick={() => setShowRecoveryNote((open) => !open)}
+                  aria-expanded={showRecoveryNote}
                 >
-                  Use a different account
+                  Forgot password?
                 </button>
-                <Link to="/" className="login-secondary-button">
-                  Return to home
-                </Link>
               </div>
-            </div>
-          ) : (
-            <form className="login-form" onSubmit={handleSubmit} noValidate>
-              <div className="login-field">
-                <label htmlFor="login-email">Email address</label>
+
+              <div className="login-input-wrap">
                 <input
-                  id="login-email"
-                  type="email"
-                  name="email"
-                  autoComplete="email"
-                  placeholder="you@example.com"
-                  value={email}
-                  onChange={handleEmailChange}
-                  aria-invalid={Boolean(errors.email)}
-                  aria-describedby={
-                    errors.email ? 'login-email-error' : undefined
-                  }
+                  id="login-password"
+                  type={showPassword ? 'text' : 'password'}
+                  name="password"
+                  autoComplete="current-password"
+                  placeholder="Enter your password"
+                  value={password}
+                  onChange={(event) => setPassword(event.target.value)}
                   required
                 />
-                {errors.email && (
-                  <p
-                    id="login-email-error"
-                    className="login-field-error"
-                    role="alert"
-                  >
-                    {errors.email}
-                  </p>
-                )}
+                <button
+                  type="button"
+                  className="login-password-toggle"
+                  onClick={() => setShowPassword((visible) => !visible)}
+                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  aria-pressed={showPassword}
+                >
+                  {showPassword ? (
+                    <EyeOffIcon size={18} />
+                  ) : (
+                    <EyeIcon size={18} />
+                  )}
+                </button>
               </div>
+            </div>
 
-              <div className="login-field">
-                <div className="login-label-row">
-                  <label htmlFor="login-password">Password</label>
-                  <button
-                    type="button"
-                    className="login-inline-action"
-                    onClick={() => setShowRecoveryNote((open) => !open)}
-                    aria-expanded={showRecoveryNote}
-                  >
-                    Forgot password?
-                  </button>
-                </div>
-
-                <div className="login-input-wrap">
-                  <input
-                    id="login-password"
-                    type={showPassword ? 'text' : 'password'}
-                    name="password"
-                    autoComplete="current-password"
-                    placeholder="Enter your password"
-                    value={password}
-                    onChange={handlePasswordChange}
-                    aria-invalid={Boolean(errors.password)}
-                    aria-describedby={
-                      errors.password ? 'login-password-error' : undefined
-                    }
-                    required
-                  />
-                  <button
-                    type="button"
-                    className="login-password-toggle"
-                    onClick={() => setShowPassword((visible) => !visible)}
-                    aria-label={
-                      showPassword ? 'Hide password' : 'Show password'
-                    }
-                    aria-pressed={showPassword}
-                  >
-                    {showPassword ? (
-                      <EyeOffIcon size={18} />
-                    ) : (
-                      <EyeIcon size={18} />
-                    )}
-                  </button>
-                </div>
-
-                {errors.password && (
-                  <p
-                    id="login-password-error"
-                    className="login-field-error"
-                    role="alert"
-                  >
-                    {errors.password}
-                  </p>
-                )}
+            {errorMessage && (
+              <div className="login-notice" role="alert">
+                <strong>Sign-in unsuccessful</strong>
+                <p>{errorMessage}</p>
               </div>
+            )}
 
-              {showRecoveryNote && (
-                <div className="login-notice" role="status">
-                  <strong>Password recovery</strong>
-                  <p>
-                    Self-service password resets will be enabled once account
-                    authentication is connected. For active bookings, contact
-                    Camp J Homes on Facebook Messenger.
-                  </p>
-                </div>
-              )}
+            {showRecoveryNote && (
+              <div className="login-notice" role="status">
+                <strong>Password recovery</strong>
+                <p>
+                  Administrator password recovery is not available yet. The
+                  account password must be reset through the server-side admin
+                  process.
+                </p>
+              </div>
+            )}
 
-              <label className="login-checkbox-row">
-                <input
-                  type="checkbox"
-                  name="rememberMe"
-                  checked={rememberMe}
-                  onChange={(event) => setRememberMe(event.target.checked)}
-                />
-                <span>Keep me signed in on this device</span>
-              </label>
+            <button
+              type="submit"
+              className="login-submit"
+              disabled={isSubmitting}
+            >
+              {isSubmitting ? 'Signing in...' : 'Sign in'}
+              {!isSubmitting && <ArrowRightIcon size={16} />}
+            </button>
 
-              <button type="submit" className="login-submit">
-                Sign in
-                <ArrowRightIcon size={16} />
-              </button>
-
-              <p className="login-helper-note">
-                Frontend preview — live account authentication will be enabled
-                when the booking backend is connected.
-              </p>
-            </form>
-          )}
+            <p className="login-helper-note">
+              This area is restricted to administrator accounts.
+            </p>
+          </form>
 
           <div className="login-footer">
-            <p>Planning a stay or day tour?</p>
-            <a href="/#contact">
-              Send a booking inquiry
+            <p>Need to view the public website?</p>
+            <Link to="/">
+              Return to Camp J Homes
               <ArrowRightIcon size={16} />
-            </a>
+            </Link>
           </div>
         </div>
       </section>
