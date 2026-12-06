@@ -1,5 +1,5 @@
 import { parseCookie } from 'cookie';
-import { prisma } from '../db/prisma.js';
+import { findSessionWithUser, deleteSessionById } from '../models/session.model.js';
 import {
   clearSessionCookie,
   hashSessionToken,
@@ -17,10 +17,7 @@ export async function requireAuth(request, response, next) {
   }
 
   try {
-    const session = await prisma.userSession.findUnique({
-      where: { tokenHash: hashSessionToken(token) },
-      include: { user: true },
-    });
+    const session = await findSessionWithUser(hashSessionToken(token));
 
     if (!session) {
       response.setHeader('Set-Cookie', clearSessionCookie());
@@ -29,15 +26,20 @@ export async function requireAuth(request, response, next) {
     }
 
     if (session.expiresAt <= new Date()) {
-      await prisma.userSession.deleteMany({ where: { id: session.id } });
+      await deleteSessionById(session.sessionId);
       response.setHeader('Set-Cookie', clearSessionCookie());
       response.status(401).json({ error: 'Session is invalid or expired.' });
       return;
     }
 
     request.auth = {
-      sessionId: session.id,
-      user: toPublicUser(session.user),
+      sessionId: session.sessionId,
+      user: toPublicUser({
+        id: session.userId,
+        fullName: session.fullName,
+        email: session.email,
+        role: session.role,
+      }),
     };
 
     next();
