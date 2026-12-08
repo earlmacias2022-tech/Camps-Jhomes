@@ -13,6 +13,14 @@ async function sendAuthRequest(path, options = {}) {
     },
   });
 
+  const contentType = response.headers.get('content-type') || '';
+
+  if (!contentType.includes('application/json')) {
+    throw new Error(
+      'Authentication is not available in this deployment yet.'
+    );
+  }
+
   const data = response.status === 204 ? null : await response.json();
 
   if (!response.ok) {
