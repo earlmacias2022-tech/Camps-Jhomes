@@ -1,5 +1,6 @@
 const API_BASE_URL = (
-  import.meta.env.VITE_API_URL || 'http://localhost:3001'
+  import.meta.env.VITE_API_URL ??
+  (import.meta.env.DEV ? 'http://localhost:3001' : '')
 ).replace(/\/$/, '');
 
 async function sendAuthRequest(path, options = {}) {
@@ -11,6 +12,14 @@ async function sendAuthRequest(path, options = {}) {
       ...options.headers,
     },
   });
+
+  const contentType = response.headers.get('content-type') || '';
+
+  if (!contentType.includes('application/json')) {
+    throw new Error(
+      'Authentication is not available in this deployment yet.'
+    );
+  }
 
   const data = response.status === 204 ? null : await response.json();
 
