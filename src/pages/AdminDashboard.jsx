@@ -8,7 +8,6 @@ import {
   CalendarIcon,
   CheckCircleIcon,
   CloseIcon,
-  DatabaseIcon,
   ExternalLinkIcon,
   LayoutDashboardIcon,
   LogOutIcon,
@@ -21,7 +20,6 @@ import {
 } from '../components/Icons';
 import { accommodationGroups } from '../data/accommodations';
 import { dayTourOptions } from '../data/dayTourOptions';
-import { galleryItems } from '../data/galleryItems';
 import { getSystemStatus } from '../services/admin';
 import { checkAdminAccess, logoutAdmin } from '../services/auth';
 import '../styles/admin.css';
@@ -483,7 +481,7 @@ function AdminDashboard() {
             <div className="admin-stack">
               <section
                 className="admin-kpi-grid"
-                aria-label="Property and system metrics"
+                aria-label="Published Camp J Homes catalog"
               >
                 <article className="admin-kpi-card">
                   <div className="admin-kpi-head">
@@ -510,40 +508,32 @@ function AdminDashboard() {
                     From ₱50 photo pass to ₱100 day tour
                   </p>
                 </article>
+              </section>
 
-                <article className="admin-kpi-card">
-                  <div className="admin-kpi-head">
-                    <span>Gallery Showcase Slots</span>
-                    <CalendarIcon size={17} />
-                  </div>
-                  <p className="admin-kpi-value tabular-nums">
-                    {galleryItems.length}
+              <section
+                className="admin-booking-notice"
+                aria-labelledby="booking-ready-title"
+              >
+                <div>
+                  <span className="admin-badge is-neutral">
+                    Booking workflow planned
+                  </span>
+                  <h2 id="booking-ready-title">
+                    Booking requests are not connected yet
+                  </h2>
+                  <p>
+                    There are no guest reservations or inquiries stored in this
+                    dashboard. Current booking requests are handled through
+                    Camp J Homes Messenger.
                   </p>
-                  <p className="admin-kpi-meta">
-                    Curated campsite &amp; cabin sections
-                  </p>
-                </article>
-
-                <article className="admin-kpi-card">
-                  <div className="admin-kpi-head">
-                    <span>Backend &amp; Database</span>
-                    <DatabaseIcon size={17} />
-                  </div>
-                  <p className="admin-kpi-value">
-                    {systemStatus.loading
-                      ? 'Checking'
-                      : isBackendHealthy
-                        ? 'Online'
-                        : 'Attention'}
-                  </p>
-                  <p className="admin-kpi-meta">
-                    {systemStatus.loading
-                      ? 'Querying /api/health...'
-                      : `API: ${systemStatus.api?.detail || 'unknown'} · DB: ${
-                          systemStatus.database?.detail || 'unknown'
-                        }`}
-                  </p>
-                </article>
+                </div>
+                <button
+                  type="button"
+                  className="admin-btn admin-btn-secondary"
+                  onClick={() => handleSelectTab('bookings')}
+                >
+                  View booking status
+                </button>
               </section>
 
               <div className="admin-overview-grid">

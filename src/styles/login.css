@@ -465,3 +465,121 @@
     width: 100%;
   }
 }
+
+/* Camp J Homes sign-in refinements */
+.login-page {
+  background: #f1eee5;
+}
+
+.login-visual {
+  min-height: 100svh;
+  padding: clamp(24px, 4vw, 56px);
+  background-position: 64% center;
+  background-image:
+    linear-gradient(180deg, rgba(17, 34, 26, .22) 0%, rgba(17, 34, 26, .18) 35%, rgba(17, 34, 26, .88) 100%),
+    linear-gradient(90deg, rgba(17, 34, 26, .48), rgba(17, 34, 26, .04)),
+    url('/herobg.jpg');
+}
+
+.login-visual-body h2 {
+  max-width: 11ch;
+  font-family: var(--font-home-display);
+  font-size: clamp(34px, 4vw, 52px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+
+.login-visual-body > p:not(.login-location) {
+  max-width: 38ch;
+}
+
+.login-panel {
+  padding: clamp(24px, 4vw, 56px) clamp(24px, 6vw, 88px);
+  background: #f1eee5;
+}
+
+.login-form-wrap {
+  max-width: 420px;
+}
+
+.login-heading h1 {
+  font-family: var(--font-home-display);
+  font-size: clamp(32px, 3.4vw, 43px);
+  font-weight: 600;
+  letter-spacing: -.035em;
+}
+
+.login-heading p {
+  max-width: 42ch;
+}
+
+.login-field label {
+  font-size: 13px;
+}
+
+.login-field input {
+  min-height: 50px;
+  padding-inline: 14px;
+  border-color: #bcb9ad;
+  border-radius: 4px;
+  background: #fffdfa;
+}
+
+.login-input-wrap input {
+  padding-right: 52px;
+}
+
+.login-field input:hover {
+  border-color: #817c6e;
+}
+
+.login-field input:focus-visible {
+  border-color: var(--accent);
+  outline: 2px solid rgba(23, 61, 50, .24);
+  outline-offset: 1px;
+}
+
+.login-password-toggle {
+  min-width: 44px;
+}
+
+.login-submit {
+  min-height: 50px;
+  border-radius: 4px;
+  font-weight: 600;
+}
+
+.login-notice {
+  border-radius: 4px;
+}
+
+.login-back-link:hover,
+.login-footer a:hover,
+.login-inline-action:hover {
+  text-underline-offset: 3px;
+}
+
+@media (max-width: 960px) {
+  .login-page {
+    grid-template-columns: 1fr;
+    min-height: 100svh;
+    background-image:
+      linear-gradient(180deg, rgba(17, 34, 26, .64), rgba(17, 34, 26, .64)),
+      url('/herobg.jpg');
+    background-position: center;
+    background-size: cover;
+  }
+
+  .login-visual {
+    display: none;
+  }
+
+  .login-panel {
+    width: min(100% - 32px, 540px);
+    min-height: calc(100svh - 32px);
+    margin: 16px auto;
+    padding: 20px clamp(20px, 7vw, 48px);
+    border: 1px solid rgba(255, 253, 250, .5);
+    background: #f1eee5;
+  }
+}

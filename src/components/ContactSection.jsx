@@ -1,9 +1,19 @@
 import { useState } from 'react';
-import { ArrowRightIcon } from './Icons';
+import {
+  ArrowRightIcon,
+  ExternalLinkIcon,
+  MapPinIcon,
+  MessageCircleIcon,
+  PhoneIcon,
+} from './Icons';
 import '../styles/contact.css';
 
-function ContactSection() {
+function ContactSection({ selectedInquiry }) {
   const [submitted, setSubmitted] = useState(false);
+  const [name, setName] = useState('');
+  const [email, setEmail] = useState('');
+  const [subject, setSubject] = useState(selectedInquiry?.subject || '');
+  const [message, setMessage] = useState(selectedInquiry?.message || '');
 
   // Frontend preview until backend or messaging integration is connected.
   function handleSubmit(event) {
@@ -11,22 +21,36 @@ function ContactSection() {
     setSubmitted(true);
   }
 
+  function handleReset() {
+    setSubmitted(false);
+    setName('');
+    setEmail('');
+    setSubject('');
+    setMessage('');
+  }
+
   return (
-    <section className="contact-section" id="contact">
+    <section
+      className="contact-section"
+      id="contact"
+      aria-labelledby="contact-heading"
+    >
       <div className="contact-container">
         <div className="contact-intro">
-          <p className="contact-eyebrow">Contact</p>
-          <h2>
+          <h2 id="contact-heading">
             Plan your next <span>nature escape</span>
           </h2>
           <p className="contact-description">
             Have a question about availability, group rates, or day tours? Send
-            a message below or reach out through our social pages.
+            a message below or reach out through our official channels.
           </p>
 
           <div className="contact-location">
-            <span className="contact-detail-label">Visit us</span>
-            <p>Malaybalay City, Bukidnon, Philippines</p>
+            <MapPinIcon size={16} />
+            <div>
+              <span className="contact-detail-label">Location</span>
+              <p>Malaybalay City, Bukidnon, Philippines</p>
+            </div>
           </div>
 
           <div className="contact-map">
@@ -43,24 +67,40 @@ function ContactSection() {
               target="_blank"
               rel="noreferrer"
             >
-              Open in Google Maps <ArrowRightIcon size={15} />
+              <span>Open in Google Maps</span>
+              <ArrowRightIcon size={15} />
             </a>
           </div>
 
-          <div className="contact-socials">
-            <a href="https://www.facebook.com/profile.php?id=61573145832016" target="_blank" rel="noreferrer">
-              Facebook
+          <div className="contact-channels" aria-label="Direct contact channels">
+            <a
+              href="https://www.facebook.com/profile.php?id=61573145832016"
+              target="_blank"
+              rel="noreferrer"
+              className="contact-channel"
+            >
+              <MessageCircleIcon size={16} />
+              <span>Facebook</span>
+              <ExternalLinkIcon size={14} />
             </a>
-            <a href="https://www.instagram.com/campjhomes" target="_blank" rel="noreferrer">
-              Instagram
+            <a
+              href="https://www.instagram.com/campjhomes"
+              target="_blank"
+              rel="noreferrer"
+              className="contact-channel"
+            >
+              <span>Instagram</span>
+              <ExternalLinkIcon size={14} />
             </a>
-            <a href="tel:+639338228939">0933 822 8939</a>
+            <a href="tel:+639338228939" className="contact-channel tabular-nums">
+              <PhoneIcon size={15} />
+              <span>0933 822 8939</span>
+            </a>
           </div>
         </div>
 
         <div className="contact-form-card">
           <div className="contact-form-heading">
-            <span>Inquiry form</span>
             <h3>Send an inquiry</h3>
             <p>Share your visit details and how we can help.</p>
           </div>
@@ -76,37 +116,46 @@ function ContactSection() {
               <button
                 type="button"
                 className="contact-reset"
-                onClick={() => setSubmitted(false)}
+                onClick={handleReset}
               >
+                <span>Send another message</span>
                 <ArrowRightIcon size={16} />
-                Send another message
               </button>
             </div>
           ) : (
             <form className="contact-form" onSubmit={handleSubmit}>
               <div className="contact-form-row">
                 <label>
-                  Your name
+                  <span>Your name</span>
                   <input
                     type="text"
                     name="name"
                     placeholder="Full name"
+                    value={name}
+                    onChange={(event) => setName(event.target.value)}
                     required
                   />
                 </label>
                 <label>
-                  Email address
+                  <span>Email address</span>
                   <input
                     type="email"
                     name="email"
                     placeholder="you@example.com"
+                    value={email}
+                    onChange={(event) => setEmail(event.target.value)}
                     required
                   />
                 </label>
               </div>
               <label>
-                What is this about?
-                <select name="subject" defaultValue="" required>
+                <span>What is this about?</span>
+                <select
+                  name="subject"
+                  value={subject}
+                  onChange={(event) => setSubject(event.target.value)}
+                  required
+                >
                   <option value="" disabled>
                     Select an inquiry type
                   </option>
@@ -117,21 +166,24 @@ function ContactSection() {
                 </select>
               </label>
               <label>
-                Your message
+                <span>Your message</span>
                 <textarea
                   name="message"
                   rows="4"
                   placeholder="Preferred dates, group size, or questions"
+                  value={message}
+                  onChange={(event) => setMessage(event.target.value)}
                   required
                 />
               </label>
               <button className="contact-submit" type="submit">
-                Submit inquiry
+                <span>Submit inquiry</span>
                 <ArrowRightIcon size={16} />
               </button>
               <p className="contact-form-note">
                 Preview form only — message delivery will be added when the
-                backend is connected.
+                backend is connected. For active reservations, message Camp J
+                Homes on Facebook Messenger.
               </p>
             </form>
           )}

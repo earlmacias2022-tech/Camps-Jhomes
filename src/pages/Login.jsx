@@ -1,30 +1,30 @@
-import { useEffect, useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
-import logo from '../assets/images/logo.png';
+import { useEffect, useState } from "react";
+import { Link, useNavigate } from "react-router-dom";
+import logo from "../assets/images/logo.png";
 import {
   ArrowLeftIcon,
   ArrowRightIcon,
   EyeIcon,
   EyeOffIcon,
   MapPinIcon,
-} from '../components/Icons';
-import { loginAdmin } from '../services/auth';
-import '../styles/login.css';
+} from "../components/Icons";
+import { loginAdmin } from "../services/auth";
+import "../styles/login.css";
 
 const DEFAULT_TITLE =
-  'Camp J Homes — Cabins, Camping & Day Tours in Malaybalay';
+  "Camp J Homes — Cabins, Camping & Day Tours in Malaybalay";
 
 function Login() {
   const navigate = useNavigate();
-  const [email, setEmail] = useState('');
-  const [password, setPassword] = useState('');
+  const [email, setEmail] = useState("");
+  const [password, setPassword] = useState("");
   const [showPassword, setShowPassword] = useState(false);
-  const [errorMessage, setErrorMessage] = useState('');
+  const [errorMessage, setErrorMessage] = useState("");
   const [showRecoveryNote, setShowRecoveryNote] = useState(false);
   const [isSubmitting, setIsSubmitting] = useState(false);
 
   useEffect(() => {
-    document.title = 'Administrator sign in — Camp J Homes';
+    document.title = "Administrator sign in — Camp J Homes";
     return () => {
       document.title = DEFAULT_TITLE;
     };
@@ -32,10 +32,10 @@ function Login() {
 
   async function handleSubmit(event) {
     event.preventDefault();
-    setErrorMessage('');
+    setErrorMessage("");
 
     if (!email.trim() || !password) {
-      setErrorMessage('Enter your email address and password.');
+      setErrorMessage("Enter your email address and password.");
       return;
     }
 
@@ -43,9 +43,9 @@ function Login() {
 
     try {
       await loginAdmin({ email: email.trim(), password });
-      navigate('/admin', { replace: true });
+      navigate("/admin", { replace: true });
     } catch (error) {
-      setErrorMessage(error.message || 'Unable to sign in. Please try again.');
+      setErrorMessage(error.message || "Unable to sign in. Please try again.");
     } finally {
       setIsSubmitting(false);
     }
@@ -55,11 +55,7 @@ function Login() {
     <main className="login-page">
       <aside className="login-visual" aria-label="Camp J Homes overview">
         <div className="login-visual-header">
-          <Link
-            to="/"
-            className="login-brand"
-            aria-label="Camp J Homes home"
-          >
+          <Link to="/" className="login-brand" aria-label="Camp J Homes home">
             <img src={logo} alt="Camp J Homes" width="152" height="85" />
           </Link>
         </div>
@@ -81,8 +77,8 @@ function Login() {
               <dd className="login-fact-value">Authorized accounts only</dd>
             </div>
             <div>
-              <dt className="login-fact-label">Session security</dt>
-              <dd className="login-fact-value">Protected server session</dd>
+              <dt className="login-fact-label">Want an Access?</dt>
+              <dd className="login-fact-value">Contact administrator</dd>
             </div>
           </dl>
         </div>
@@ -101,7 +97,6 @@ function Login() {
 
         <div className="login-form-wrap">
           <div className="login-heading">
-            <span className="login-eyebrow">Administrator access</span>
             <h1 id="login-heading">Sign in to the admin panel</h1>
             <p>
               Enter the email address and password assigned to your
@@ -119,6 +114,7 @@ function Login() {
                 autoComplete="username"
                 placeholder="admin@example.com"
                 value={email}
+                aria-invalid={Boolean(errorMessage && !email.trim())}
                 onChange={(event) => setEmail(event.target.value)}
                 required
               />
@@ -140,11 +136,12 @@ function Login() {
               <div className="login-input-wrap">
                 <input
                   id="login-password"
-                  type={showPassword ? 'text' : 'password'}
+                  type={showPassword ? "text" : "password"}
                   name="password"
                   autoComplete="current-password"
                   placeholder="Enter your password"
                   value={password}
+                  aria-invalid={Boolean(errorMessage && !password)}
                   onChange={(event) => setPassword(event.target.value)}
                   required
                 />
@@ -152,7 +149,7 @@ function Login() {
                   type="button"
                   className="login-password-toggle"
                   onClick={() => setShowPassword((visible) => !visible)}
-                  aria-label={showPassword ? 'Hide password' : 'Show password'}
+                  aria-label={showPassword ? "Hide password" : "Show password"}
                   aria-pressed={showPassword}
                 >
                   {showPassword ? (
@@ -187,7 +184,7 @@ function Login() {
               className="login-submit"
               disabled={isSubmitting}
             >
-              {isSubmitting ? 'Signing in...' : 'Sign in'}
+              {isSubmitting ? "Signing in..." : "Sign in"}
               {!isSubmitting && <ArrowRightIcon size={16} />}
             </button>
 

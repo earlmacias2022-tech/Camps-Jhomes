@@ -6,6 +6,20 @@ import '../styles/footer.css';
 function Footer() {
   return (
     <footer className="site-footer">
+      <div className="footer-cta-band">
+        <div className="footer-cta-copy">
+          <h2>Make room for a little nature</h2>
+          <p>
+            Pine-sheltered stays, family packages, and daytime visits in
+            Malaybalay City, Bukidnon.
+          </p>
+        </div>
+        <a href="#contact" className="footer-cta-button">
+          <span>Plan your visit</span>
+          <ArrowRightIcon size={16} />
+        </a>
+      </div>
+
       <div className="footer-main">
         <div className="footer-brand">
           <a href="#home" aria-label="Camp J Homes home">
@@ -27,27 +41,20 @@ function Footer() {
         </div>
 
         <div className="footer-column">
-          <h3>Get in touch</h3>
+          <h3>Visit &amp; connect</h3>
           <a href="#contact">Contact us</a>
           <a href="#faq">FAQ</a>
-          <Link to="/login">Sign in</Link>
-          <p>Malaybalay City, Bukidnon</p>
-        </div>
-
-        <div className="footer-cta">
-          <span>Your next escape</span>
-          <h3>Make room for a little nature</h3>
-          <a href="#contact">
-            Plan your visit
-            <ArrowRightIcon size={16} />
+          <a href="tel:+639338228939" className="tabular-nums">
+            0933 822 8939
           </a>
+          <Link to="/login">Admin sign in</Link>
         </div>
       </div>
 
       <div className="footer-bottom">
-        <p>© {new Date().getFullYear()} Camp J Homes. All rights reserved.</p>
+        <p>© {new Date().getFullYear()} Camp J Homes · Malaybalay City, Bukidnon</p>
         <a href="#home" className="footer-back-top">
-          Back to top
+          <span>Back to top</span>
           <ArrowUpIcon size={16} />
         </a>
       </div>

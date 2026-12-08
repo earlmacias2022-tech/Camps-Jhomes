@@ -100,6 +100,8 @@
   /* Typography */
   --font-sans: 'DM Sans', system-ui, -apple-system, sans-serif;
   --font-display: 'Bebas Neue', sans-serif;
+  --font-home-sans: 'Figtree', system-ui, -apple-system, sans-serif;
+  --font-home-display: 'Bricolage Grotesque', system-ui, -apple-system, sans-serif;
   --text-xs: 12px;
   --text-sm: 14px;
   --text-base: 15px;
@@ -110,6 +112,37 @@
   --tracking-tight: -0.03em;
   --tracking-heading: -0.02em;
   --tracking-label: 0.04em;
+}
+
+/* Browser Surface Craft */
+::selection {
+  background-color: var(--accent);
+  color: var(--on-accent);
+}
+
+/* Homepage Design Tokens (Preserving Brand Palette, Refining Geometry & Type) */
+.home-page {
+  --font-sans: var(--font-home-sans);
+  --font-display: var(--font-home-display);
+  --home-radius-sm: 6px;
+  --home-radius-md: 12px;
+  --home-radius-lg: 16px;
+  --home-radius-xl: 20px;
+  --home-shadow-float: 0 18px 40px -16px rgba(17, 34, 26, 0.22);
+  --home-shadow-subtle: 0 8px 24px -12px rgba(17, 34, 26, 0.12);
+  font-family: var(--font-home-sans);
+  background-color: var(--bg-page);
+  color: var(--text-primary);
+  caret-color: var(--accent);
+}
+
+.home-page h1,
+.home-page h2,
+.home-page h3,
+.home-page h4 {
+  font-family: var(--font-home-display);
+  font-weight: 600;
+  text-wrap: balance;
 }
 
 * {

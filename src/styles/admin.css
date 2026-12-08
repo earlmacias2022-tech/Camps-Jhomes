@@ -1272,3 +1272,233 @@
     transition: none;
   }
 }
+
+/* Camp J Homes admin workspace refinement */
+.admin-shell {
+  --admin-sidebar-width: 248px;
+  background: #f1eee5;
+}
+
+.admin-sidebar {
+  padding: 28px 20px 20px;
+  background: #20362c;
+}
+
+.admin-sidebar-top {
+  padding-bottom: 24px;
+}
+
+.admin-brand img {
+  width: 142px;
+}
+
+.admin-nav {
+  gap: 5px;
+}
+
+.admin-nav-label {
+  margin: 24px 10px 9px;
+}
+
+.admin-nav-item {
+  min-height: 44px;
+  border-color: transparent;
+  color: rgba(255, 253, 250, .76);
+}
+
+.admin-nav-item.is-active {
+  background: rgba(216, 196, 157, .13);
+  color: #fffdfa;
+}
+
+.admin-nav-item.is-active::before {
+  content: '';
+  position: absolute;
+  left: -1px;
+  top: 9px;
+  bottom: 9px;
+  width: 2px;
+  background: var(--accent-on-dark);
+}
+
+.admin-topbar {
+  min-height: 90px;
+  padding: 18px clamp(20px, 3vw, 42px);
+}
+
+.admin-breadcrumb {
+  margin-bottom: 3px;
+  color: var(--text-muted);
+  font-weight: 500;
+  letter-spacing: .015em;
+}
+
+.admin-page-title {
+  font-family: var(--font-home-display);
+  font-weight: 600;
+  letter-spacing: -.025em;
+}
+
+.admin-content {
+  max-width: 1480px;
+  padding: 28px clamp(20px, 3vw, 42px) 64px;
+}
+
+.admin-section-subtitle {
+  max-width: 72ch;
+  margin-bottom: 24px;
+  font-size: 14px;
+}
+
+.admin-kpi-grid {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  max-width: 720px;
+  gap: 0;
+  border-block: 1px solid #d9d6cb;
+}
+
+.admin-kpi-card {
+  padding: 18px 22px 19px 0;
+  border: 0;
+  background: transparent;
+}
+
+.admin-kpi-card + .admin-kpi-card {
+  padding-left: 24px;
+  border-left: 1px solid #d9d6cb;
+}
+
+.admin-kpi-card:hover {
+  border-color: #d9d6cb;
+}
+
+.admin-kpi-head {
+  justify-content: flex-start;
+  margin-bottom: 8px;
+  color: #536657;
+  font-size: 12px;
+}
+
+.admin-kpi-head svg {
+  display: none;
+}
+
+.admin-kpi-value {
+  margin-bottom: 4px;
+  font-family: var(--font-home-display);
+  font-size: 34px;
+  font-weight: 600;
+}
+
+.admin-kpi-meta {
+  font-size: 12px;
+}
+
+.admin-booking-notice {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 24px;
+  padding: 22px 0;
+  border-bottom: 1px solid #d9d6cb;
+}
+
+.admin-booking-notice h2 {
+  margin: 10px 0 4px;
+  font-family: var(--font-home-display);
+  font-size: 21px;
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.admin-booking-notice p {
+  max-width: 72ch;
+  color: var(--text-secondary);
+  font-size: 13px;
+}
+
+.admin-panel {
+  border-color: #d9d6cb;
+}
+
+.admin-panel-header {
+  padding: 19px 22px;
+}
+
+.admin-panel-header h2 {
+  font-family: var(--font-home-display);
+  font-weight: 600;
+  font-size: 22px;
+}
+
+.admin-table th {
+  background: #f1eee5;
+  color: #536657;
+  letter-spacing: .035em;
+}
+
+.admin-table td {
+  vertical-align: middle;
+}
+
+.admin-tag,
+.admin-badge,
+.admin-chip,
+.admin-status-pill,
+.admin-btn,
+.admin-modal,
+.admin-health-card,
+.admin-info-card {
+  border-radius: 3px;
+}
+
+.admin-tag {
+  background: #e9e5d9;
+  color: #394d3f;
+}
+
+.admin-badge.is-success {
+  background: #e3eadf;
+  color: #34563b;
+}
+
+.admin-badge.is-neutral {
+  background: #ece7da;
+  color: #65583d;
+}
+
+.admin-search-box input,
+.admin-filter-btn,
+.admin-menu-trigger,
+.admin-mobile-close,
+.admin-modal-close {
+  border-radius: 3px;
+}
+
+.admin-btn:focus-visible,
+.admin-filter-btn:focus-visible,
+.admin-status-pill:focus-visible,
+.admin-menu-trigger:focus-visible {
+  outline: 2px solid var(--accent-ink);
+  outline-offset: 2px;
+}
+
+@media (max-width: 640px) {
+  .admin-booking-notice {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: 14px;
+  }
+
+  .admin-booking-notice .admin-btn {
+    width: 100%;
+  }
+
+  .admin-kpi-card {
+    padding: 16px 12px 16px 0;
+  }
+
+  .admin-kpi-card + .admin-kpi-card {
+    padding-left: 14px;
+  }
+}

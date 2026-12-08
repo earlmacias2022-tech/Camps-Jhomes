@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { ArrowRightIcon, ChevronDownIcon } from './Icons';
+import { ArrowRightIcon, ChevronDownIcon, PhoneIcon } from './Icons';
 import '../styles/faq.css';
 
 // Keep the questions and answers together so they are easy to update later.
@@ -44,16 +44,25 @@ function FAQSection() {
   }
 
   return (
-    <section className="faq-section" id="faq">
+    <section className="faq-section" id="faq" aria-labelledby="faq-heading">
       <div className="faq-container">
         <div className="faq-heading">
-          <p className="faq-eyebrow">Good to know</p>
-          <h2>Frequently asked questions</h2>
-          <p>Helpful details for planning your overnight stay or day visit.</p>
-          <a href="#contact" className="faq-contact-link">
-            Still have a question? Contact us
-            <ArrowRightIcon size={16} />
-          </a>
+          <h2 id="faq-heading">Frequently asked questions</h2>
+          <p>
+            Helpful details for planning your overnight stay or day visit at
+            Camp J Homes.
+          </p>
+
+          <div className="faq-support">
+            <a href="#contact" className="faq-contact-link">
+              <span>Still have a question? Contact us</span>
+              <ArrowRightIcon size={16} />
+            </a>
+            <a href="tel:+639338228939" className="faq-phone-link tabular-nums">
+              <PhoneIcon size={15} />
+              <span>0933 822 8939</span>
+            </a>
+          </div>
         </div>
 
         <div className="faq-list">
