@@ -1,156 +1,124 @@
 # Camp J Homes
 
-A React-based website for Camp J Homes, an accommodation and campsite business in Malaybalay City, Bukidnon, Philippines.
+Camp J Homes is a public website and early administration interface for an accommodation and campsite business in Malaybalay City, Bukidnon, Philippines. The repository contains a React/Vite frontend and an Express 5 API backed by PostgreSQL using direct SQL through `pg`.
 
-The project aims to provide visitors with an easy way to explore accommodations, compare rates, discover day-tour options, and eventually submit online booking requests.
+## Implemented features
 
-## Features
+- Public home page with about, accommodation, day-tour, gallery, FAQ, and contact sections.
+- Accommodation and day-tour catalog presentation sourced from `src/data/`.
+- Admin login interface connected to the authentication API.
+- Customer registration and login using Argon2id password hashing.
+- Cookie-based sessions with random session tokens, SHA-256 token hashes in PostgreSQL, expiry, logout, and protected administrator access.
+- Admin dashboard interface, protected by a server-side role check. Its catalog and booking views are presentation only; there is no reservation data yet.
+- API and PostgreSQL health endpoints.
 
-### Current Features
+## Planned features and limitations
 
-- Responsive homepage.
-- Accommodation listings and pricing.
-- Day-tour options.
-- About section.
-- Property gallery section.
-- Frequently Asked Questions.
-- Contact and inquiry form preview.
-- Login page preview.
+Online booking, date availability, reservation management, customer booking history, persistent inquiry storage, and payment processing are not operational. The contact form does not store or deliver messages. Use the business's official contact channel for real inquiries. The admin dashboard does not yet manage bookings or catalog data.
 
-### Planned Features
+## Technology
 
-- Real booking requests.
-- Date selection and availability checking.
-- Backend and database integration.
-- User authentication.
-- Reservation management.
-- Inquiry storage and message delivery.
+- Frontend: React, JavaScript, Vite, React Router, CSS, GSAP, and `@gsap/react`.
+- Backend: Node.js, Express 5, `pg`, PostgreSQL, `argon2` (Argon2id), cookie utilities, CORS, Helmet, and `express-rate-limit`.
+- Tooling: npm, ESLint with React Hooks and React Refresh configurations.
+- Persistence: PostgreSQL with SQL in `server/sql/`; no ORM is used.
 
-**Note:** The current contact form and login page are frontend previews. They are not connected to a backend or database.
+## Local setup
 
-## Tech Stack
-
-- React
-- JavaScript
-- Vite
-- React Router
-- CSS
-- GSAP
-- ESLint
-
-## Getting Started
-
-### Requirements
-
-Make sure you have installed:
-
-- Node.js
-- npm
-- Git
-
-### 1. Clone the Repository
+Requirements: Node.js, npm, and a local PostgreSQL instance (or another PostgreSQL database you are authorized to use).
 
 ```bash
 git clone https://github.com/earlmacias2022-tech/Camps-Jhomes.git
-```
-
-### 2. Open the Project
-
-```bash
 cd Camps-Jhomes
-```
-
-### 3. Install Dependencies
-
-```bash
 npm install
-```
-
-### 4. Start the Development Server
-
-```bash
-npm run dev
-```
-
-Open the local URL displayed in your terminal.
-
-## Available Commands
-
-| Command           | Description                  |
-| ----------------- | ---------------------------- |
-| `npm run dev`     | Start the development server |
-| `npm run build`   | Create a production build    |
-| `npm run preview` | Preview the production build |
-| `npm run lint`    | Check code using ESLint      |
-
-## Backend Development (In Progress)
-
-The Express API is maintained separately in `server/`. Install its dependencies
-from the project root with:
-
-```bash
 npm --prefix server install
 ```
 
-Run the API with `npm run dev:server`. The starter health endpoint is available
-at `http://localhost:3001/api/health`.
-
-The backend uses PostgreSQL through the `pg` connection pool. Copy
-`server/.env.example` to `server/.env` and set `DATABASE_URL` before starting the
-API. You can check the connection with:
+Create a PostgreSQL database, then apply the initial schema from the project root:
 
 ```bash
-npm --prefix server run db:check
+psql "$DATABASE_URL" -f server/sql/001_init.sql
 ```
 
-Never commit `server/.env`. The catalog pricing and booking rules are still being
-confirmed, so no database migration or live booking behavior has been added yet.
+Copy `server/.env.example` to `server/.env` and set `DATABASE_URL` to your database connection string. Keep `.env` files private and do not commit them. The other optional settings are described below. Start the API and frontend in separate terminals:
 
-## Project Structure
+```bash
+npm run dev:server
+npm run dev
+```
+
+The API defaults to `http://localhost:3001`; Vite prints the frontend URL (usually `http://localhost:5173`). `FRONTEND_ORIGIN` must match the frontend origin so credentialed browser requests can use the session cookie.
+
+## Environment variables
+
+Set these in `server/.env`:
+
+| Variable | Purpose |
+| --- | --- |
+| `DATABASE_URL` | Required PostgreSQL connection string. |
+| `FRONTEND_ORIGIN` | Allowed frontend origin for credentialed CORS requests; defaults to `http://localhost:5173`. |
+| `SESSION_TTL_HOURS` | Session lifetime, from 1 to 720 hours; defaults to 24. |
+| `PORT` | API listening port; defaults to 3001. |
+| `BOOTSTRAP_ADMIN_FULL_NAME` | Temporary name used by the admin bootstrap command. |
+| `BOOTSTRAP_ADMIN_EMAIL` | Temporary email used by the admin bootstrap command. |
+| `BOOTSTRAP_ADMIN_PASSWORD` | Temporary password (8–128 characters) used by the admin bootstrap command. |
+
+The bootstrap settings are only needed when creating an administrator. Remove them from `server/.env` after use. Session cookies are HTTP-only, use `SameSite=Lax`, and are marked `Secure` in production. Configure HTTPS in production.
+
+## Create the first administrator
+
+Set the three `BOOTSTRAP_ADMIN_*` values in `server/.env`, ensure the schema is applied and PostgreSQL is reachable, then run:
+
+```bash
+npm --prefix server run auth:create-admin
+```
+
+The script validates the name, email, and password, rejects an email already in use, hashes the password with Argon2id, creates the account with the `ADMIN` role, and closes the pool. It exits with a non-zero status on failure. Remove the bootstrap values after successful creation.
+
+## API overview
+
+- `POST /api/auth/register` — create a customer account.
+- `POST /api/auth/login` — validate credentials and set the session cookie.
+- `POST /api/auth/logout` — delete the current session and clear its cookie.
+- `GET /api/auth/me` — return the signed-in user's public account fields.
+- `GET /api/admin/access-check` — verify signed-in administrator access.
+- `GET /api/health` and `GET /api/health/db` — API and database health checks.
+
+## Commands
+
+| Command | Description |
+| --- | --- |
+| `npm run dev` | Start the Vite frontend. |
+| `npm run dev:server` | Start the API in watch mode. |
+| `npm run build` | Build the frontend for production. |
+| `npm run preview` | Preview the frontend production build. |
+| `npm run lint` | Run ESLint across the repository. |
+| `npm --prefix server run check` | Check backend JavaScript syntax. |
+| `npm --prefix server run db:check` | Check PostgreSQL connectivity using `SELECT 1`. |
+| `npm --prefix server run auth:create-admin` | Create an administrator from bootstrap environment values. |
+
+## Folder structure
 
 ```text
-Camps-Jhomes/
-├── public/
-├── src/
-│   ├── assets/
-│   ├── components/
-│   ├── data/
-│   ├── pages/
-│   ├── services/
-│   └── styles/
-├── PRODUCT.md
-├── AGENTS.md
-├── README.md
-├── package.json
-└── vite.config.js
+src/                         React application
+  components/                Public site and shared UI sections
+  data/                      Accommodation, day-tour, and gallery catalog data
+  pages/                     Home, login, and admin dashboard views
+  services/                  Frontend API clients
+  styles/                    Frontend stylesheets
+server/
+  sql/                       PostgreSQL schema
+  src/app.js                 Express app, routes, and health endpoints
+  src/controllers/           Authentication request handlers
+  src/db/                    PostgreSQL pool
+  src/middleware/            Authentication and role checks
+  src/models/                SQL user and session queries
+  src/routes/                API route definitions
+  src/scripts/               Admin bootstrap script
+  src/services/              Authentication helpers
+PRODUCT.md                   Product and implementation status
 ```
 
-## Project Documentation
+## Development limitations
 
-- **PRODUCT.md** — Product purpose, business information, pricing, current features, and limitations.
-- **AGENTS.md** — Instructions and development guidelines for AI coding agents.
-- **README.md** — Project setup and developer information.
-
-## Development Notes
-
-Accommodation information is maintained in:
-
-```text
-src/data/accommodations.js
-```
-
-Day-tour information is maintained in:
-
-```text
-src/data/dayTourOptions.js
-```
-
-Keep business information in the appropriate data files instead of duplicating it across UI components.
-
-## Current Development Status
-
-The project is currently focused on frontend development.
-
-A real booking workflow, backend, database, and authentication system are not yet implemented.
-
-All future development should preserve confirmed business information and follow the project's documented development guidelines.
+The authentication API and PostgreSQL user/session persistence are implemented. Customer registration is public; administrator accounts are created through the local bootstrap script. There is no booking API, availability checking, reservation database, inquiry inbox, or payment integration. The dashboard communicates planned booking work but does not store or process reservations. Do not treat the project as an operational online booking service.

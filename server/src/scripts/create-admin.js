@@ -4,7 +4,6 @@ import argon2 from "argon2";
 import { pool } from "../db/pool.js";
 import {
   createUser,
-  findFirstAdmin,
   findUserByEmail,
 } from "../models/user.model.js";
 import { isValidEmail, normalizeEmail } from "../services/auth.service.js";
@@ -36,7 +35,7 @@ try {
   const passwordHash = await argon2.hash(password, { type: argon2.argon2id });
   await createUser({ fullName, email, passwordHash, role: "ADMIN" });
 
-  console.log(`Created the first admin account for ${email}.`);
+  console.log("Created the first admin account.");
   console.log("Remove the BOOTSTRAP_ADMIN_* values from server/.env now.");
 } catch (error) {
   console.error(error.message);
