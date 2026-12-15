@@ -123,6 +123,12 @@
   line-height: 1.5;
 }
 
+.day-tour-catalog-message {
+  padding: 24px;
+  color: var(--text-inverse-muted);
+  font-size: var(--text-sm);
+}
+
 .day-tour-row-side {
   display: flex;
   flex-direction: column;

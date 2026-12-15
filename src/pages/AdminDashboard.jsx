@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useState } from 'react';
+import { useCallback, useEffect, useState } from 'react';
 import { Link, useNavigate } from 'react-router-dom';
 import logo from '../assets/images/logo.png';
 import {
@@ -14,13 +14,14 @@ import {
   MapPinIcon,
   MenuIcon,
   RefreshCwIcon,
-  SearchIcon,
   ShieldCheckIcon,
   SunIcon,
 } from '../components/Icons';
-import { accommodationGroups } from '../data/accommodations';
-import { dayTourOptions } from '../data/dayTourOptions';
+import AdminAccommodationManager from '../components/AdminAccommodationManager';
+import AdminDayTourManager from '../components/AdminDayTourManager';
+import { accommodationCategories } from '../data/accommodationCategories';
 import { getSystemStatus } from '../services/admin';
+import { getAdminDayTours } from '../services/dayTours';
 import { checkAdminAccess, logoutAdmin } from '../services/auth';
 import '../styles/admin.css';
 
@@ -85,7 +86,7 @@ const ROADMAP_ITEMS = [
   },
   {
     title: 'Public showcase & rate catalog',
-    detail: 'Five overnight/tent stays, two day-tour options, and five gallery slots.',
+    detail: 'Accommodation and day-tour catalogs load from PostgreSQL; gallery assets remain frontend data.',
     status: 'active',
     statusLabel: 'Active',
   },
@@ -127,10 +128,9 @@ function AdminDashboard() {
   const [activeTab, setActiveTab] = useState('overview');
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [isSigningOut, setIsSigningOut] = useState(false);
+  const [catalogAccommodations, setCatalogAccommodations] = useState([]);
+  const [dayTourOptions, setDayTourOptions] = useState([]);
 
-  const [categoryFilter, setCategoryFilter] = useState('all');
-  const [searchQuery, setSearchQuery] = useState('');
-  const [selectedStay, setSelectedStay] = useState(null);
 
   const [systemStatus, setSystemStatus] = useState({
     loading: true,
@@ -139,41 +139,7 @@ function AdminDashboard() {
     checkedAt: null,
   });
 
-  const allAccommodations = useMemo(
-    () =>
-      accommodationGroups.flatMap((group) =>
-        group.items.map((item) => ({
-          ...item,
-          groupId: group.id,
-          groupTitle: group.title,
-        })),
-      ),
-    [],
-  );
-
-  const filteredAccommodations = useMemo(() => {
-    const query = searchQuery.trim().toLowerCase();
-    return allAccommodations.filter((item) => {
-      const matchesCategory =
-        categoryFilter === 'all' || item.groupId === categoryFilter;
-      if (!matchesCategory) return false;
-      if (!query) return true;
-
-      const searchable = [
-        item.name,
-        item.groupTitle,
-        item.description,
-        item.capacity,
-        item.extraCharge,
-        item.priceUnit,
-      ]
-        .filter(Boolean)
-        .join(' ')
-        .toLowerCase();
-
-      return searchable.includes(query);
-    });
-  }, [allAccommodations, categoryFilter, searchQuery]);
+  const allAccommodations = catalogAccommodations;
 
   const refreshSystemStatus = useCallback(async () => {
     setSystemStatus((prev) => ({ ...prev, loading: true }));
@@ -200,6 +166,9 @@ function AdminDashboard() {
       .then(async () => {
         if (!isMounted) return;
         setAccessState('authorized');
+        getAdminDayTours()
+          .then((options) => { if (isMounted) setDayTourOptions(options); })
+          .catch(() => {});
         const status = await getSystemStatus();
         if (isMounted) {
           setSystemStatus({
@@ -229,19 +198,6 @@ function AdminDashboard() {
       isMounted = false;
     };
   }, [navigate]);
-
-  useEffect(() => {
-    if (!selectedStay) return undefined;
-
-    function handleKeyDown(event) {
-      if (event.key === 'Escape') {
-        setSelectedStay(null);
-      }
-    }
-
-    window.addEventListener('keydown', handleKeyDown);
-    return () => window.removeEventListener('keydown', handleKeyDown);
-  }, [selectedStay]);
 
   async function handleLogout() {
     setErrorMessage('');
@@ -359,7 +315,7 @@ function AdminDashboard() {
             if (item.id === 'accommodations') {
               badgeText = String(allAccommodations.length);
             } else if (item.id === 'day-tours') {
-              badgeText = String(dayTourOptions.length);
+              badgeText = '2';
             } else if (item.id === 'bookings') {
               badgeText = 'Planned';
             }
@@ -492,7 +448,7 @@ function AdminDashboard() {
                     {allAccommodations.length}
                   </p>
                   <p className="admin-kpi-meta">
-                    Across {accommodationGroups.length} published categories
+                    Across {accommodationCategories.length} published categories
                   </p>
                 </article>
 
@@ -502,10 +458,10 @@ function AdminDashboard() {
                     <SunIcon size={17} />
                   </div>
                   <p className="admin-kpi-value tabular-nums">
-                    {dayTourOptions.length}
+                    2
                   </p>
                   <p className="admin-kpi-meta">
-                    From ₱50 photo pass to ₱100 day tour
+                    {dayTourOptions.length ? `${formatPeso(Math.min(...dayTourOptions.map((option) => option.price)))}–${formatPeso(Math.max(...dayTourOptions.map((option) => option.price)))} current rates` : 'Loading current rates'}
                   </p>
                 </article>
               </section>
@@ -542,9 +498,7 @@ function AdminDashboard() {
                     <div>
                       <h2>Published rate schedule</h2>
                       <p>
-                        Live catalog values sourced from{' '}
-                        <code>accommodations.js</code> and{' '}
-                        <code>dayTourOptions.js</code>.
+                        Accommodation and day-tour rates are loaded from PostgreSQL.
                       </p>
                     </div>
                     <button
@@ -567,6 +521,13 @@ function AdminDashboard() {
                         </tr>
                       </thead>
                       <tbody>
+                        {allAccommodations.length === 0 && (
+                          <tr>
+                            <td className="admin-cell-muted" colSpan={4}>
+                              No accommodations have been added yet. Use Manage view to create the first one.
+                            </td>
+                          </tr>
+                        )}
                         {allAccommodations.map((item) => (
                           <tr key={item.id}>
                             <td>
@@ -643,214 +604,11 @@ function AdminDashboard() {
           )}
 
           {activeTab === 'accommodations' && (
-            <div className="admin-stack">
-              <section className="admin-panel">
-                <div className="admin-toolbar">
-                  <div
-                    className="admin-filter-group"
-                    role="group"
-                    aria-label="Filter by accommodation category"
-                  >
-                    <button
-                      type="button"
-                      className={`admin-filter-btn ${
-                        categoryFilter === 'all' ? 'is-active' : ''
-                      }`}
-                      onClick={() => setCategoryFilter('all')}
-                    >
-                      All ({allAccommodations.length})
-                    </button>
-                    {accommodationGroups.map((group) => (
-                      <button
-                        key={group.id}
-                        type="button"
-                        className={`admin-filter-btn ${
-                          categoryFilter === group.id ? 'is-active' : ''
-                        }`}
-                        onClick={() => setCategoryFilter(group.id)}
-                      >
-                        {group.title} ({group.items.length})
-                      </button>
-                    ))}
-                  </div>
-
-                  <div className="admin-search-box">
-                    <SearchIcon size={15} className="admin-search-icon" />
-                    <label htmlFor="accommodation-search" className="sr-only">
-                      Search accommodations
-                    </label>
-                    <input
-                      id="accommodation-search"
-                      type="search"
-                      placeholder="Search stays, capacity, or notes..."
-                      value={searchQuery}
-                      onChange={(event) => setSearchQuery(event.target.value)}
-                    />
-                  </div>
-                </div>
-
-                {filteredAccommodations.length === 0 ? (
-                  <div className="admin-empty-state">
-                    <p>No accommodations match your current filter.</p>
-                    <button
-                      type="button"
-                      className="admin-btn admin-btn-secondary admin-btn-sm"
-                      onClick={() => {
-                        setCategoryFilter('all');
-                        setSearchQuery('');
-                      }}
-                    >
-                      Reset filters
-                    </button>
-                  </div>
-                ) : (
-                  <div className="admin-table-wrap">
-                    <table className="admin-table">
-                      <thead>
-                        <tr>
-                          <th>Stay</th>
-                          <th>Category</th>
-                          <th>Rate</th>
-                          <th>Capacity &amp; Extras</th>
-                          <th className="admin-col-action">Details</th>
-                        </tr>
-                      </thead>
-                      <tbody>
-                        {filteredAccommodations.map((item) => (
-                          <tr key={item.id}>
-                            <td>
-                              <div className="admin-stay-cell">
-                                <img
-                                  src={item.image}
-                                  alt={item.name}
-                                  className="admin-stay-thumb"
-                                />
-                                <div>
-                                  <strong className="admin-cell-strong">
-                                    {item.name}
-                                  </strong>
-                                  <p className="admin-stay-desc">
-                                    {item.description}
-                                  </p>
-                                </div>
-                              </div>
-                            </td>
-                            <td>
-                              <span className="admin-tag">
-                                {item.groupTitle}
-                              </span>
-                            </td>
-                            <td className="tabular-nums admin-cell-rate">
-                              {formatPeso(item.price)}{' '}
-                              <span className="admin-cell-unit">
-                                {item.priceUnit}
-                              </span>
-                            </td>
-                            <td>
-                              <div className="admin-chips">
-                                {item.capacity && (
-                                  <span className="admin-chip">
-                                    {item.capacity}
-                                  </span>
-                                )}
-                                {item.extraCharge && (
-                                  <span className="admin-chip is-highlight">
-                                    {item.extraCharge}
-                                  </span>
-                                )}
-                              </div>
-                            </td>
-                            <td className="admin-col-action">
-                              <button
-                                type="button"
-                                className="admin-btn admin-btn-secondary admin-btn-sm"
-                                onClick={() => setSelectedStay(item)}
-                              >
-                                Inspect
-                              </button>
-                            </td>
-                          </tr>
-                        ))}
-                      </tbody>
-                    </table>
-                  </div>
-                )}
-
-                <div className="admin-panel-footer">
-                  <p>
-                    Read-only catalog preview synced with{' '}
-                    <code>src/data/accommodations.js</code>. Database-backed
-                    rate editing will connect to the <code>Accommodation</code>{' '}
-                    table in a later phase.
-                  </p>
-                </div>
-              </section>
-            </div>
+            <AdminAccommodationManager onItemsChange={setCatalogAccommodations} />
           )}
 
           {activeTab === 'day-tours' && (
-            <div className="admin-stack">
-              <section className="admin-daytour-grid">
-                {dayTourOptions.map((option) => (
-                  <article key={option.id} className="admin-panel">
-                    <div className="admin-daytour-head">
-                      <span className="admin-tag is-ochre">
-                        {option.duration}
-                      </span>
-                      <p className="admin-daytour-price tabular-nums">
-                        {formatPeso(option.price)}
-                      </p>
-                    </div>
-                    <h2 className="admin-daytour-title">{option.name}</h2>
-                    <p className="admin-daytour-desc">{option.description}</p>
-                    <p className="admin-daytour-note">{option.note}</p>
-                  </article>
-                ))}
-              </section>
-
-              <section className="admin-panel">
-                <div className="admin-panel-header">
-                  <div>
-                    <h2>Day-visit catalog notes</h2>
-                    <p>
-                      Maintained in <code>src/data/dayTourOptions.js</code> and
-                      modeled in the <code>DayTourOption</code> PostgreSQL
-                      table.
-                    </p>
-                  </div>
-                </div>
-                <div className="admin-table-wrap">
-                  <table className="admin-table">
-                    <thead>
-                      <tr>
-                        <th>ID</th>
-                        <th>Option</th>
-                        <th>Duration</th>
-                        <th>Rate</th>
-                        <th>Description</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {dayTourOptions.map((option) => (
-                        <tr key={option.id}>
-                          <td>
-                            <code>{option.id}</code>
-                          </td>
-                          <td className="admin-cell-strong">{option.name}</td>
-                          <td>{option.duration}</td>
-                          <td className="tabular-nums admin-cell-rate">
-                            {formatPeso(option.price)}
-                          </td>
-                          <td className="admin-cell-muted">
-                            {option.description}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
-                </div>
-              </section>
-            </div>
+            <AdminDayTourManager options={dayTourOptions} onOptionsChange={setDayTourOptions} />
           )}
 
           {activeTab === 'bookings' && (
@@ -1031,85 +789,7 @@ function AdminDashboard() {
         </main>
       </div>
 
-      {selectedStay && (
-        <div
-          className="admin-modal-overlay"
-          role="presentation"
-          onClick={() => setSelectedStay(null)}
-        >
-          <section
-            className="admin-modal"
-            role="dialog"
-            aria-modal="true"
-            aria-labelledby="stay-dialog-title"
-            onClick={(event) => event.stopPropagation()}
-          >
-            <div className="admin-modal-header">
-              <div>
-                <span className="admin-tag">{selectedStay.groupTitle}</span>
-                <h2 id="stay-dialog-title">{selectedStay.name}</h2>
-              </div>
-              <button
-                type="button"
-                className="admin-modal-close"
-                onClick={() => setSelectedStay(null)}
-                aria-label="Close details dialog"
-              >
-                <CloseIcon size={18} />
-              </button>
-            </div>
 
-            <div className="admin-modal-image-wrap">
-              <img src={selectedStay.image} alt={selectedStay.name} />
-            </div>
-
-            <div className="admin-modal-body">
-              <p>{selectedStay.description}</p>
-
-              <dl className="admin-modal-specs">
-                <div>
-                  <dt>Published rate</dt>
-                  <dd className="tabular-nums">
-                    {formatPeso(selectedStay.price)} ({selectedStay.priceUnit})
-                  </dd>
-                </div>
-                <div>
-                  <dt>Guest capacity</dt>
-                  <dd>{selectedStay.capacity || 'Flexible / Bring own tent'}</dd>
-                </div>
-                <div>
-                  <dt>Additional charges</dt>
-                  <dd>{selectedStay.extraCharge || 'None specified'}</dd>
-                </div>
-                <div>
-                  <dt>Catalog ID</dt>
-                  <dd>
-                    <code>{selectedStay.id}</code>
-                  </dd>
-                </div>
-              </dl>
-
-              {selectedStay.id === 'own-tent' && (
-                <p className="admin-modal-note">
-                  Note: Per product documentation, the ₱300 tent base rate
-                  pricing basis (per night vs. per stay) still requires business
-                  confirmation.
-                </p>
-              )}
-            </div>
-
-            <div className="admin-modal-footer">
-              <button
-                type="button"
-                className="admin-btn admin-btn-primary"
-                onClick={() => setSelectedStay(null)}
-              >
-                Close
-              </button>
-            </div>
-          </section>
-        </div>
-      )}
     </div>
   );
 }

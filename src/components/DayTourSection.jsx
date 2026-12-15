@@ -1,9 +1,23 @@
 import campCabinDay from '../assets/images/906875391_122195481320771527_3201868907713223376_n.jpg';
-import { dayTourOptions } from '../data/dayTourOptions';
+import { useEffect, useState } from 'react';
+import { getPublicDayTours } from '../services/dayTours';
 import { ArrowRightIcon, ClockIcon } from './Icons';
 import '../styles/day-tour.css';
 
 function DayTourSection({ onInquire }) {
+  const [dayTourOptions, setDayTourOptions] = useState([]);
+  const [isLoading, setIsLoading] = useState(true);
+  const [loadError, setLoadError] = useState('');
+
+  useEffect(() => {
+    let isMounted = true;
+    getPublicDayTours()
+      .then((options) => { if (isMounted) setDayTourOptions(options); })
+      .catch(() => { if (isMounted) setLoadError('Day-tour options are temporarily unavailable. Please try again later.'); })
+      .finally(() => { if (isMounted) setIsLoading(false); });
+    return () => { isMounted = false; };
+  }, []);
+
   function handleOptionInquire(option) {
     if (!onInquire) return;
 
@@ -40,7 +54,13 @@ function DayTourSection({ onInquire }) {
 
         <div className="day-tour-panel">
           <div className="day-tour-ledger">
-            {dayTourOptions.map((option) => (
+            {isLoading ? (
+              <p className="day-tour-catalog-message" role="status">Loading day-tour options…</p>
+            ) : loadError ? (
+              <p className="day-tour-catalog-message" role="alert">{loadError}</p>
+            ) : dayTourOptions.length === 0 ? (
+              <p className="day-tour-catalog-message">Day-tour options will be listed here soon.</p>
+            ) : dayTourOptions.map((option) => (
               <article className="day-tour-row" key={option.id}>
                 <div className="day-tour-row-main">
                   <div className="day-tour-row-header">
@@ -51,7 +71,7 @@ function DayTourSection({ onInquire }) {
                     </span>
                   </div>
                   <p className="day-tour-row-desc">{option.description}</p>
-                  <p className="day-tour-row-note">{option.note}</p>
+                  {option.note && <p className="day-tour-row-note">{option.note}</p>}
                 </div>
 
                 <div className="day-tour-row-side">

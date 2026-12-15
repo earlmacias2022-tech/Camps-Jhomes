@@ -785,6 +785,367 @@
   line-height: 1.5;
 }
 
+/* Accommodation catalog management */
+.admin-accommodation-heading {
+  align-items: center;
+}
+
+.admin-accommodation-form {
+  padding: 22px 24px 24px;
+  border: 0;
+  background: transparent;
+}
+
+.admin-accommodation-form-actions {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-3);
+}
+
+.admin-accommodation-form-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 18px 20px;
+}
+
+.admin-accommodation-form-grid > label {
+  display: flex;
+  flex-direction: column;
+  gap: var(--space-2);
+  color: var(--text-secondary);
+  font-size: var(--text-xs);
+  font-weight: 600;
+}
+
+.admin-accommodation-form-grid input,
+.admin-accommodation-form-grid select,
+.admin-accommodation-form-grid textarea {
+  width: 100%;
+  min-height: 42px;
+  padding: 10px 12px;
+  border: 1px solid var(--hairline);
+  border-radius: 0;
+  background: var(--bg-page);
+  color: var(--text-primary);
+  font: inherit;
+  font-weight: 400;
+}
+
+.admin-accommodation-form-grid textarea {
+  resize: vertical;
+}
+
+.admin-accommodation-form-grid input:focus-visible,
+.admin-accommodation-form-grid select:focus-visible,
+.admin-accommodation-form-grid textarea:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.admin-accommodation-description {
+  grid-column: 1 / -1;
+}
+
+.admin-field-optional,
+.admin-field-help {
+  color: var(--text-muted);
+  font-size: 11px;
+  font-weight: 400;
+}
+
+.admin-field-help {
+  margin-top: var(--space-4);
+}
+
+.admin-accommodation-form-actions {
+  justify-content: flex-end;
+  margin-top: var(--space-4);
+}
+
+.admin-upload-control input[type='file'] {
+  min-height: auto;
+  padding: 10px;
+  font-size: 12px;
+}
+
+.admin-photo-library {
+  grid-column: 1 / -1;
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(140px, 1fr));
+  gap: 12px;
+  max-height: 320px;
+  overflow-y: auto;
+  padding: 2px 2px 8px;
+}
+
+.admin-photo-item {
+  min-width: 0;
+  margin: 0;
+  padding: 8px;
+  border: 1px solid var(--hairline);
+  background: var(--bg-page);
+}
+
+.admin-photo-item img {
+  display: block;
+  width: 100%;
+  aspect-ratio: 4 / 3;
+  object-fit: cover;
+  background: var(--bg-raised);
+}
+
+.admin-photo-item figcaption {
+  overflow: hidden;
+  margin: 7px 0;
+  color: var(--text-muted);
+  font-size: 11px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.admin-photo-item.is-marked-removal {
+  border-color: #b42318;
+  opacity: .72;
+}
+
+.admin-photo-action {
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--accent-ink);
+  font: inherit;
+  font-size: 11px;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-photo-item.is-marked-removal .admin-photo-action {
+  color: #b42318;
+}
+
+.admin-upload-preview {
+  grid-column: 1 / -1;
+  position: relative;
+  width: min(100%, 460px);
+  height: 210px;
+  overflow: hidden;
+  border: 1px solid var(--hairline);
+  background: var(--bg-raised);
+}
+
+.admin-upload-preview img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.admin-upload-preview span {
+  position: absolute;
+  right: 10px;
+  bottom: 10px;
+  padding: 5px 8px;
+  background: rgba(20, 29, 25, 0.82);
+  color: #fff;
+  font-size: 11px;
+}
+
+.admin-remove-photo {
+  grid-column: 1 / -1;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  color: var(--text-secondary);
+  font-size: var(--text-sm);
+}
+
+.admin-remove-photo input {
+  width: 16px;
+  min-height: 16px;
+}
+
+.admin-accommodation-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  min-width: 245px;
+}
+
+.admin-btn-danger {
+  min-height: 38px;
+  padding: 0 var(--space-3);
+  border: 1px solid #b42318;
+  background: transparent;
+  color: #b42318;
+  font-size: var(--text-xs);
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.admin-btn-danger:hover:not(:disabled) {
+  background: rgba(180, 35, 24, 0.08);
+}
+
+.admin-btn-danger:disabled {
+  opacity: 0.55;
+  cursor: wait;
+}
+
+.admin-action-dialog {
+  width: min(100% - 32px, 720px);
+  max-height: min(92vh, 900px);
+  margin: auto;
+  padding: 0;
+  overflow: auto;
+  border: 1px solid var(--hairline-strong);
+  border-radius: var(--home-radius-md, 10px);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 24px 80px rgba(19, 29, 25, 0.28);
+}
+
+.admin-action-dialog::backdrop {
+  background: rgba(18, 27, 23, 0.58);
+}
+
+.admin-action-dialog-head {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-4);
+  padding: 18px 24px;
+  border-bottom: 1px solid var(--hairline);
+  background: var(--bg-surface);
+}
+
+.admin-action-dialog-head h2 {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 20px;
+  line-height: 1.25;
+}
+
+.admin-confirm-dialog-body {
+  padding: 24px;
+}
+
+.admin-confirm-dialog-body p {
+  color: var(--text-secondary);
+  line-height: 1.6;
+}
+
+.admin-toast {
+  position: fixed;
+  right: 24px;
+  bottom: 24px;
+  z-index: 1200;
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  width: min(420px, calc(100vw - 32px));
+  padding: 14px 16px;
+  border: 1px solid var(--hairline-strong);
+  background: var(--bg-surface);
+  color: var(--text-primary);
+  box-shadow: 0 12px 36px rgba(19, 29, 25, 0.2);
+  font-size: var(--text-sm);
+  animation: admin-toast-in 180ms ease-out;
+}
+
+.admin-toast.is-success {
+  border-color: rgba(29, 122, 82, 0.4);
+}
+
+.admin-toast.is-error {
+  border-color: rgba(180, 35, 24, 0.45);
+}
+
+.admin-toast button {
+  display: grid;
+  flex: 0 0 28px;
+  width: 28px;
+  height: 28px;
+  place-items: center;
+  border: 0;
+  background: transparent;
+  color: inherit;
+  cursor: pointer;
+}
+
+.admin-toast button:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+}
+
+.admin-table-skeleton {
+  padding: 8px 20px;
+}
+
+.admin-table-skeleton-row {
+  height: 74px;
+  border-bottom: 1px solid var(--hairline);
+  background: linear-gradient(90deg, var(--bg-surface) 25%, var(--bg-raised) 50%, var(--bg-surface) 75%);
+  background-size: 220% 100%;
+  animation: admin-skeleton-shimmer 1.5s ease-in-out infinite;
+}
+
+@keyframes admin-toast-in {
+  from { opacity: 0; transform: translateY(8px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes admin-skeleton-shimmer {
+  to { background-position: -220% 0; }
+}
+
+@media (max-width: 960px) {
+  .admin-accommodation-form-grid {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 640px) {
+  .admin-accommodation-heading {
+    align-items: stretch;
+    flex-direction: column;
+  }
+
+  .admin-accommodation-form-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .admin-accommodation-description {
+    grid-column: auto;
+  }
+
+  .admin-accommodation-actions {
+    min-width: 210px;
+  }
+
+  .admin-action-dialog-head {
+    padding: 16px;
+  }
+
+  .admin-action-dialog .admin-accommodation-form,
+  .admin-confirm-dialog-body {
+    padding: 18px 16px 20px;
+  }
+
+  .admin-upload-preview,
+  .admin-remove-photo,
+  .admin-photo-library {
+    grid-column: auto;
+  }
+
+  .admin-toast {
+    right: 16px;
+    bottom: 16px;
+  }
+}
+
 /* Accommodations Toolbar & Stay Cell */
 .admin-toolbar {
   display: flex;
@@ -920,6 +1281,10 @@
 
 .admin-daytour-grid .admin-panel {
   padding: var(--space-6);
+}
+
+.admin-daytour-card .admin-btn {
+  margin-top: var(--space-3);
 }
 
 .admin-daytour-head {

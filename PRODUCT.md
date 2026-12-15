@@ -39,7 +39,7 @@ Both family packages have an additional charge of ₱200 per guest beyond their 
 
 - The exact pricing basis for the tent base rate is not confirmed; do not assume it is per night or per person.
 - Do not invent additional charges, discounts, deposits, or payment policies.
-- Preserve the prices in `src/data/accommodations.js` unless updated business information is provided.
+- The listed rates are the initial catalog values. Day-tour rates can be updated by an administrator; do not invent additional charges, deposits, discounts, or payment policies.
 - Display guest capacities and additional-person charges clearly.
 
 ## 5. Day-Tour Options
@@ -49,7 +49,7 @@ Both family packages have an additional charge of ₱200 per guest beyond their 
 | Day Tour | ₱100 | Whole day |
 | Picture Only | ₱50 | 30 minutes |
 
-The data is maintained in `src/data/dayTourOptions.js`.
+Day-tour option details are stored in PostgreSQL. Administrators can edit both options; adding or deleting options is not available.
 
 ## 6. Current Implementation
 
@@ -60,7 +60,10 @@ The data is maintained in `src/data/dayTourOptions.js`.
 - Express authentication API with customer registration, login, logout, session lookup, and administrator access checks.
 - PostgreSQL user and session persistence using `pg` and direct SQL.
 - Protected administrator access enforced by backend middleware.
-- Admin dashboard interface with catalog presentation, planned booking views, and API/database health status.
+- Admin accommodation CRUD with fixed categories, optional guest capacity, unlimited uploaded photos stored in PostgreSQL (10 MB maximum per photo), active/inactive status, and permanent deletion.
+- Admin editing for the two day-tour options; names, descriptions, durations, notes, and prices are stored in PostgreSQL and shown on the public site.
+- Public accommodation catalog loaded from active PostgreSQL records; no existing catalog items are seeded automatically.
+- Admin dashboard with catalog management, planned booking views, and API/database health status.
 - System health checks at `/api/health` and `/api/health/db`.
 - Contact/inquiry form interface, which currently provides a local preview/success state only.
 
@@ -73,7 +76,7 @@ The data is maintained in `src/data/dayTourOptions.js`.
 - Persistent inquiry management and actual message delivery.
 - Payment integration, if approved later.
 
-The dashboard does not contain live reservations or inquiry records. The contact form does not save or send messages. Actual inquiries should use the official Camp J Homes contact channel; the site currently points visitors to Facebook Messenger.
+The dashboard does not contain live reservations or inquiry records. The contact form does not save or send messages. Each accommodation can store any number of JPEG, PNG, or WebP photos directly in PostgreSQL, with a 10 MB limit per photo. The day-tour list is limited to two fixed records; administrators can edit their details but cannot add or remove records. Actual inquiries should use the official Camp J Homes contact channel; the site currently points visitors to Facebook Messenger.
 
 ## 7. Technical Architecture
 
@@ -100,11 +103,11 @@ server/
   src/
     app.js             Express app, API routes, health checks
     server.js          Environment loading, listener, graceful shutdown
-    controllers/       Authentication handlers
+    controllers/       Authentication and accommodation handlers
     db/                PostgreSQL connection pool
     middleware/        Session authentication and admin role checks
-    models/            SQL queries for users and sessions
-    routes/            Authentication routes
+    models/            SQL queries for users, sessions, and accommodations
+    routes/            Authentication and accommodation routes
     scripts/           First-admin bootstrap script
     services/          Authentication helpers and cookie/session settings
 ```
@@ -133,8 +136,8 @@ Existing important assets:
 
 ## 10. Current Development Status
 
-**Stage:** Project stabilization and foundation work.
+**Stage:** Accommodation and day-tour catalog management; booking workflows remain planned.
 
-The public website, login interface, Express authentication API, PostgreSQL user/session persistence, protected admin access, dashboard interface, and system health checks are implemented. The accommodation and day-tour catalog is presented from frontend data files. Reservation workflows, availability, persistent inquiries, and payment processing are not implemented. No online booking or payment should be represented as available.
+The public website, login interface, Express authentication API, PostgreSQL user/session persistence, protected admin access, dashboard interface, system health checks, accommodation management CRUD, and editing for the two day-tour options are implemented. Accommodation records start empty and active entries feed the public catalog. Day-tour records are initialized by the day-tour migration and can be edited in the dashboard. Reservation workflows, availability, persistent inquiries, and payment processing are not implemented. No online booking or payment should be represented as available.
 
 Update this document when confirmed business information, application behavior, or technical architecture changes.

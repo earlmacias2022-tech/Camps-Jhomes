@@ -5,16 +5,19 @@ Camp J Homes is a public website and early administration interface for an accom
 ## Implemented features
 
 - Public home page with about, accommodation, day-tour, gallery, FAQ, and contact sections.
-- Accommodation and day-tour catalog presentation sourced from `src/data/`.
+- Public accommodation catalog loaded from active PostgreSQL accommodation records.
+- Admin accommodation CRUD: create, list, edit, deactivate/reactivate, and permanently delete.
+- Optional guest capacity, fixed accommodation categories, and unlimited photo uploads stored in PostgreSQL (10 MB per image).
+- Admin-editable day-tour names, descriptions, durations, notes, and prices stored in PostgreSQL; the catalog remains fixed at two options.
 - Admin login interface connected to the authentication API.
 - Customer registration and login using Argon2id password hashing.
 - Cookie-based sessions with random session tokens, SHA-256 token hashes in PostgreSQL, expiry, logout, and protected administrator access.
-- Admin dashboard interface, protected by a server-side role check. Its catalog and booking views are presentation only; there is no reservation data yet.
+- Admin dashboard interface, protected by a server-side role check. Accommodation management is connected to PostgreSQL; booking views remain informational only.
 - API and PostgreSQL health endpoints.
 
 ## Planned features and limitations
 
-Online booking, date availability, reservation management, customer booking history, persistent inquiry storage, and payment processing are not operational. The contact form does not store or deliver messages. Use the business's official contact channel for real inquiries. The admin dashboard does not yet manage bookings or catalog data.
+Online booking, date availability, reservation management, customer booking history, persistent inquiry storage, and payment processing are not operational. The contact form does not store or deliver messages. Use the business's official contact channel for real inquiries. Accommodations can have any number of JPEG, PNG, or WebP images, each up to 10 MB; image bytes are stored in PostgreSQL without an external image service.
 
 ## Technology
 
@@ -34,13 +37,17 @@ npm install
 npm --prefix server install
 ```
 
-Create a PostgreSQL database, then apply the initial schema from the project root:
+Create a PostgreSQL database and copy `server/.env.example` to `server/.env`. Set `DATABASE_URL`, then apply the SQL files in order using that connection string:
 
 ```bash
-psql "$DATABASE_URL" -f server/sql/001_init.sql
+psql "postgresql://USER:PASSWORD@localhost:5432/campjhomes_dev" -f server/sql/001_init.sql
+psql "postgresql://USER:PASSWORD@localhost:5432/campjhomes_dev" -f server/sql/002_accommodation_catalog.sql
+psql "postgresql://USER:PASSWORD@localhost:5432/campjhomes_dev" -f server/sql/003_accommodation_images.sql
+psql "postgresql://USER:PASSWORD@localhost:5432/campjhomes_dev" -f server/sql/004_accommodation_image_gallery.sql
+psql "postgresql://USER:PASSWORD@localhost:5432/campjhomes_dev" -f server/sql/005_day_tour_management.sql
 ```
 
-Copy `server/.env.example` to `server/.env` and set `DATABASE_URL` to your database connection string. Keep `.env` files private and do not commit them. The other optional settings are described below. Start the API and frontend in separate terminals:
+If the initial schema and earlier catalog migrations are already installed, apply any later numbered migration that is missing, in order. These migrations add catalog/image fields and an image table without inserting accommodation records. Keep `.env` files private and do not commit them. The other optional settings are described below. Start the API and frontend in separate terminals:
 
 ```bash
 npm run dev:server
@@ -81,6 +88,19 @@ The script validates the name, email, and password, rejects an email already in 
 - `POST /api/auth/login` — validate credentials and set the session cookie.
 - `POST /api/auth/logout` — delete the current session and clear its cookie.
 - `GET /api/auth/me` — return the signed-in user's public account fields.
+- `GET /api/accommodations` — return active, categorized accommodations for the public site.
+- `GET /api/accommodations/:id/image` — serve an uploaded accommodation image.
+- `GET /api/accommodations/:id/images/:imageId` — serve an uploaded gallery image.
+- `GET /api/accommodations/admin` — administrator list, including inactive and uncategorized rows.
+- `POST /api/accommodations` — create an accommodation (administrator only).
+- `PATCH /api/accommodations/:id` — update an accommodation (administrator only).
+- `PATCH /api/accommodations/:id/status` — activate or deactivate it (administrator only).
+- `DELETE /api/accommodations/:id` — permanently delete it (administrator only).
+- `POST /api/accommodations/:id/images` — upload a JPEG, PNG, or WebP image up to 10 MB (administrator only); accommodations can have any number of images.
+- `DELETE /api/accommodations/:id/images/:imageId` — permanently delete an uploaded image (administrator only).
+- `GET /api/day-tours` — return the two active day-tour options for the public site.
+- `GET /api/day-tours/admin` — list both day-tour options (administrator only).
+- `PATCH /api/day-tours/:slug` — update one fixed option's name, description, duration, note, and price (administrator only).
 - `GET /api/admin/access-check` — verify signed-in administrator access.
 - `GET /api/health` and `GET /api/health/db` — API and database health checks.
 
@@ -102,18 +122,18 @@ The script validates the name, email, and password, rejects an email already in 
 ```text
 src/                         React application
   components/                Public site and shared UI sections
-  data/                      Accommodation, day-tour, and gallery catalog data
+  data/                      Accommodation categories, legacy image keys, and gallery data
   pages/                     Home, login, and admin dashboard views
   services/                  Frontend API clients
   styles/                    Frontend stylesheets
 server/
   sql/                       PostgreSQL schema
   src/app.js                 Express app, routes, and health endpoints
-  src/controllers/           Authentication request handlers
+  src/controllers/           Authentication and accommodation handlers
   src/db/                    PostgreSQL pool
   src/middleware/            Authentication and role checks
-  src/models/                SQL user and session queries
-  src/routes/                API route definitions
+  src/models/                SQL user, session, and accommodation queries
+  src/routes/                Authentication and accommodation API routes
   src/scripts/               Admin bootstrap script
   src/services/              Authentication helpers
 PRODUCT.md                   Product and implementation status
@@ -121,4 +141,4 @@ PRODUCT.md                   Product and implementation status
 
 ## Development limitations
 
-The authentication API and PostgreSQL user/session persistence are implemented. Customer registration is public; administrator accounts are created through the local bootstrap script. There is no booking API, availability checking, reservation database, inquiry inbox, or payment integration. The dashboard communicates planned booking work but does not store or process reservations. Do not treat the project as an operational online booking service.
+The authentication API and PostgreSQL user/session persistence are implemented. Customer registration is public; administrator accounts are created through the local bootstrap script. The accommodation table starts empty: no existing catalog rows are seeded. Add accommodations through the dashboard after applying the catalog migration. There is no booking API, availability checking, reservation database, inquiry inbox, or payment integration. The dashboard communicates planned booking work but does not store or process reservations. Do not treat the project as an operational online booking service.

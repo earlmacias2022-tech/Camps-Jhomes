@@ -15,7 +15,7 @@ async function sendAuthRequest(path, options = {}) {
 
   const contentType = response.headers.get('content-type') || '';
 
-  if (!contentType.includes('application/json')) {
+  if (response.status !== 204 && !contentType.includes('application/json')) {
     throw new Error(
       'Authentication is not available in this deployment yet.'
     );

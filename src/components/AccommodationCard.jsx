@@ -1,6 +1,7 @@
-import { ArrowRightIcon, UsersIcon } from './Icons';
+import { useState } from 'react';
+import { ArrowLeftIcon, ArrowRightIcon, UsersIcon } from './Icons';
 
-function AccommodationCard({ accommodation, featured = false, onInquire }) {
+function AccommodationCard({ accommodation, onInquire }) {
   const {
     name,
     category,
@@ -11,8 +12,12 @@ function AccommodationCard({ accommodation, featured = false, onInquire }) {
     capacity,
     extraCharge,
     image,
+    images = [],
     imagePosition,
   } = accommodation;
+  const photos = images.length ? images : image ? [{ src: image }] : [];
+  const [photoIndex, setPhotoIndex] = useState(0);
+  const activePhoto = photos[photoIndex % Math.max(photos.length, 1)];
 
   const subject = groupId === 'family-packages' ? 'family-package' : 'accommodation';
   const headingLabel =
@@ -36,18 +41,39 @@ function AccommodationCard({ accommodation, featured = false, onInquire }) {
 
   return (
     <article
-      className={`accommodation-card ${featured ? 'is-featured' : ''}`}
+      className="accommodation-card"
     >
-      {image && (
-        <div className="accommodation-image">
+      <div className="accommodation-image">
+        {activePhoto ? (
           <img
-            src={image}
+            src={activePhoto.src}
             alt={`${headingLabel} at Camp J Homes`}
             loading="lazy"
             style={imagePosition ? { objectPosition: imagePosition } : undefined}
           />
-        </div>
-      )}
+        ) : (
+          <div className="accommodation-image-placeholder">No photo available</div>
+        )}
+        {photos.length > 1 && (
+          <div className="accommodation-image-controls" aria-label={`${photos.length} photos`}>
+            <button
+              type="button"
+              aria-label="Show previous photo"
+              onClick={() => setPhotoIndex((current) => (current - 1 + photos.length) % photos.length)}
+            >
+              <ArrowLeftIcon size={15} />
+            </button>
+            <span>{photoIndex + 1} / {photos.length}</span>
+            <button
+              type="button"
+              aria-label="Show next photo"
+              onClick={() => setPhotoIndex((current) => (current + 1) % photos.length)}
+            >
+              <ArrowRightIcon size={15} />
+            </button>
+          </div>
+        )}
+      </div>
 
       <div className="accommodation-content">
         <div className="accommodation-body">
